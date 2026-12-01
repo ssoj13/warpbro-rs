@@ -2,15 +2,16 @@
 
 > Instructions to myself: keep this file current. Record here every significant fact about the
 > crate (what it is, how it works, where things live, traps, open TODOs). Update it in place,
-> compress outdated parts into a short changelog, delete what no longer applies. Line anchors are
-> as of commit `4cfa5eb` (2026-10-22); re-check them with grep before trusting a number.
+> compress outdated parts into a short changelog, delete what no longer applies. Synced `2026-11-30`
+> against `sl-studio` `preset-warpbro`, `render-rs@998cf4c`, `nv-rs@6bb9bf7`, and crates.io `gpu-info-rs 0.1.3`;
+> re-check line anchors with grep before trusting a number.
 > Backlog & active roadmap: [PLAN.md](PLAN.md).
 > Mermaid versions of the diagrams: [DIAGRAMS.md](DIAGRAMS.md).
 
 ## What it is
 
 WarpBro is an egui desktop browser / animator for path-traced 3D fractals (28 DE families) built on
-top of the shared `sl-studio` widget (`egui-widgets-rs/crates/soluwell/studio`) and the
+top of the shared `sl-studio` widget (`egui-widgets-rs/crates/sl/studio`, `features = ["preset-warpbro"]`) and the
 shared `animation-rs` animation/attribute substrate (`animation` crate: `time`, `anim`, `attrs`
 (`AttrValue`, `Attrs`), `transform`, `keys`, `curves`, re-exported via `sl_studio::world`).
 

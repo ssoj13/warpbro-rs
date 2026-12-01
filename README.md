@@ -13,7 +13,9 @@ Documentation: [fractals and procedural shapes](docs/formulas.md), [render and q
 
 ## Recent Updates
 
-1. **Moved host rendering to the official NVIDIA stack (`cuda-rust` + `nv-rs`) and sped up display**:
+1. **Modular `sl-studio` (`preset-warpbro`), zero-copy GPU OCIO & unified `gpu-info-rs 0.1.3` (`2026-11-30`)**:
+   - Adopted `sl-studio` `features = ["preset-warpbro"]` (`egui-widgets-rs@0075c45`) with zero-copy GPU texture-to-texture OCIO (`GpuTextureColorPass`), live per-frame `Profiler` sparklines, `pt-nv-interop` unified `wgpu::Queue::submit` barriers (`render-rs@998cf4c`, `nv-rs@6bb9bf7`), and crates.io `gpu-info-rs = "0.1.3"`.
+2. **Moved host rendering to the official NVIDIA stack (`cuda-rust` + `nv-rs`) and sped up display**:
    - Removed the blocking GPU wait after every step — batches now pipeline through a 2-slot ring buffer, and lightweight flags are read back asynchronously.
    - Added **zero-copy presentation** via `pt-nv-interop` / `nv-wgpu`: CUDA runs tonemapping itself and hands the texture straight to `wgpu`/`egui`, with no pixel round-trips through system RAM.
 2. **Added a second denoiser on CUDA — OptiX**:

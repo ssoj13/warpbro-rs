@@ -111,7 +111,7 @@ dependencies = [
  "once_cell",
  "serde",
  "version_check",
- "zerocopy",
+ "zerocopy 0.8.63",
 ]
 
 [[package]]
@@ -297,7 +297,7 @@ checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 [[package]]
 name = "appbus-rs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/appbus-rs.git?branch=main#dbd9d9803d8d88030a955ab7c306db1fd4a0fb2e"
+source = "git+ssh://git@github.com/ssoj13/appbus-rs.git?branch=main#8508979437a7e336f91892aaaa793918ae2592c9"
 dependencies = [
  "getrandom 0.3.4",
  "serde",
@@ -418,6 +418,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "assert_matches"
+version = "1.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b34d609dfbaf33d6889b2b7106d3ca345eacad44200913df5ba02bfd31d2ba9"
+
+[[package]]
 name = "assoc"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -442,6 +448,26 @@ name = "atomic-waker"
 version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+
+[[package]]
+name = "atomig"
+version = "0.4.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cd0f41f4bb89f5c6450325e283fb78c4a3d042181b54f3855ee2f872919f9863"
+dependencies = [
+ "atomig-macro",
+]
+
+[[package]]
+name = "atomig-macro"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "49c98dba06b920588de7d63f6acc23f1e6a9fade5fd6198e564506334fb5a4f5"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "audio-core"
@@ -473,12 +499,13 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 [[package]]
 name = "av-codec"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-aac",
  "av-codec-aac-enc",
  "av-codec-av1",
  "av-codec-av1-enc",
+ "av-codec-av1-rav1d",
  "av-codec-core",
  "av-codec-h264-enc",
  "av-codec-h265",
@@ -491,6 +518,7 @@ dependencies = [
  "av-codec-prores",
  "av-codec-raw",
  "av-codec-vp9",
+ "av-hwaccel-nv",
  "av-hwaccel-vulkan",
  "av-util-core",
  "av-util-hwcontext",
@@ -500,7 +528,7 @@ dependencies = [
 [[package]]
 name = "av-codec-aac"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -514,7 +542,7 @@ dependencies = [
 [[package]]
 name = "av-codec-aac-enc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-aac",
  "av-codec-core",
@@ -530,7 +558,7 @@ dependencies = [
 [[package]]
 name = "av-codec-av1"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -540,14 +568,13 @@ dependencies = [
  "av-util-math",
  "av-util-pixfmt",
  "log",
- "oxideav-av1",
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "av-codec-av1-enc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-av1",
  "av-codec-core",
@@ -562,9 +589,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "av-codec-av1-rav1d"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
+dependencies = [
+ "av-codec-core",
+ "av-util-core",
+ "av-util-frame",
+ "av-util-math",
+ "av-util-pixfmt",
+ "log",
+ "rav1d",
+]
+
+[[package]]
 name = "av-codec-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-data",
@@ -581,7 +622,7 @@ dependencies = [
 [[package]]
 name = "av-codec-dovi"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -595,7 +636,7 @@ dependencies = [
 [[package]]
 name = "av-codec-h264-enc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -609,7 +650,7 @@ dependencies = [
 [[package]]
 name = "av-codec-h265"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-codec-dovi",
@@ -632,7 +673,7 @@ dependencies = [
 [[package]]
 name = "av-codec-h265-enc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-codec-h265",
@@ -652,7 +693,7 @@ dependencies = [
 [[package]]
 name = "av-codec-h26x"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -668,7 +709,7 @@ dependencies = [
 [[package]]
 name = "av-codec-h274"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-frame",
@@ -678,7 +719,7 @@ dependencies = [
 [[package]]
 name = "av-codec-jxl"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -693,7 +734,7 @@ dependencies = [
 [[package]]
 name = "av-codec-mjpeg"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-codec-mpegvideo",
@@ -710,7 +751,7 @@ dependencies = [
 [[package]]
 name = "av-codec-mp3"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -723,7 +764,7 @@ dependencies = [
 [[package]]
 name = "av-codec-mpegvideo"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -735,7 +776,7 @@ dependencies = [
 [[package]]
 name = "av-codec-pcm"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -748,7 +789,7 @@ dependencies = [
 [[package]]
 name = "av-codec-prores"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -763,7 +804,7 @@ dependencies = [
 [[package]]
 name = "av-codec-raw"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -777,7 +818,7 @@ dependencies = [
 [[package]]
 name = "av-codec-sei"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-codec-dovi",
@@ -791,7 +832,7 @@ dependencies = [
 [[package]]
 name = "av-codec-vp9"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -801,21 +842,19 @@ dependencies = [
  "av-util-math",
  "av-util-pixfmt",
  "log",
- "oxideav-vp9",
  "thiserror 2.0.21",
 ]
 
 [[package]]
 name = "av-decode"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec",
  "av-codec-core",
  "av-codec-h265",
  "av-codec-mp3",
  "av-format",
- "av-frame-io",
  "av-swresample",
  "av-util-core",
  "av-util-frame",
@@ -826,9 +865,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "av-encoder"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
+dependencies = [
+ "av-codec",
+ "av-codec-core",
+ "av-format",
+ "av-swscale",
+ "av-util-core",
+ "av-util-frame",
+ "av-util-math",
+ "av-util-pixfmt",
+ "log",
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "av-format"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec",
  "av-codec-core",
@@ -851,7 +907,7 @@ dependencies = [
 [[package]]
 name = "av-format-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-util-core",
@@ -870,7 +926,7 @@ dependencies = [
 [[package]]
 name = "av-format-mov"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec",
  "av-codec-core",
@@ -888,7 +944,7 @@ dependencies = [
 [[package]]
 name = "av-format-movenc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-av1",
  "av-codec-core",
@@ -906,7 +962,7 @@ dependencies = [
 [[package]]
 name = "av-format-mp3"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-codec-mp3",
@@ -919,7 +975,7 @@ dependencies = [
 [[package]]
 name = "av-format-raw"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec",
  "av-codec-core",
@@ -933,7 +989,7 @@ dependencies = [
 [[package]]
 name = "av-format-wav"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec-core",
  "av-format-core",
@@ -945,7 +1001,7 @@ dependencies = [
 [[package]]
 name = "av-frame-io"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-swscale",
  "av-util-core",
@@ -958,9 +1014,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "av-hwaccel-nv"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
+dependencies = [
+ "av-codec-core",
+ "av-util-core",
+ "av-util-frame",
+ "av-util-math",
+ "av-util-pixfmt",
+ "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "log",
+ "nvenc",
+]
+
+[[package]]
 name = "av-hwaccel-vulkan"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "ash",
  "av-codec-av1",
@@ -983,7 +1054,7 @@ dependencies = [
 [[package]]
 name = "av-player"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-codec",
  "av-codec-core",
@@ -1022,7 +1093,7 @@ dependencies = [
 [[package]]
 name = "av-swresample"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-cpu",
@@ -1035,7 +1106,7 @@ dependencies = [
 [[package]]
 name = "av-swscale"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-data",
@@ -1048,7 +1119,7 @@ dependencies = [
 [[package]]
 name = "av-sync"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-decode",
  "av-util-samplefmt",
@@ -1057,7 +1128,7 @@ dependencies = [
 [[package]]
 name = "av-util-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "bytemuck",
  "log",
@@ -1067,7 +1138,7 @@ dependencies = [
 [[package]]
 name = "av-util-cpu"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
 ]
@@ -1075,7 +1146,7 @@ dependencies = [
 [[package]]
 name = "av-util-crypto"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
 ]
@@ -1083,7 +1154,7 @@ dependencies = [
 [[package]]
 name = "av-util-data"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "rayon",
@@ -1092,7 +1163,7 @@ dependencies = [
 [[package]]
 name = "av-util-frame"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-data",
@@ -1105,7 +1176,7 @@ dependencies = [
 [[package]]
 name = "av-util-hash"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
 ]
@@ -1113,7 +1184,7 @@ dependencies = [
 [[package]]
 name = "av-util-hwcontext"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-frame",
@@ -1124,7 +1195,7 @@ dependencies = [
 [[package]]
 name = "av-util-math"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-hash",
@@ -1133,7 +1204,7 @@ dependencies = [
 [[package]]
 name = "av-util-pixfmt"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-math",
@@ -1144,7 +1215,7 @@ dependencies = [
 [[package]]
 name = "av-util-samplefmt"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-str",
@@ -1153,7 +1224,7 @@ dependencies = [
 [[package]]
 name = "av-util-str"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
 ]
@@ -1161,7 +1232,7 @@ dependencies = [
 [[package]]
 name = "av-util-time"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-math",
@@ -1170,7 +1241,7 @@ dependencies = [
 [[package]]
 name = "av-util-tx"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#7624bf758b33776bb2b24b62b8dd325fcfd3bef0"
+source = "git+ssh://git@github.com/ssoj13/ffmpeg-rs.git?branch=main#738123e71e2ec290207172c3b45c275750467a5c"
 dependencies = [
  "av-util-core",
  "av-util-cpu",
@@ -1483,7 +1554,7 @@ dependencies = [
 [[package]]
 name = "blosc-rs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/openvdb-rs.git?branch=main#ae6daa91570bbc5b54666058aa59bb31e5609c0a"
+source = "git+ssh://git@github.com/ssoj13/openvdb-rs.git?branch=main#126fc7ee8241f2e972ff5fd4201ab71ac61a5365"
 dependencies = [
  "lz4-rs",
 ]
@@ -1728,7 +1799,7 @@ dependencies = [
 [[package]]
 name = "burn-device"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "burn",
  "cubecl-runtime",
@@ -2068,7 +2139,7 @@ dependencies = [
 [[package]]
 name = "camera"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/camera-rs.git?branch=main#ab89440ab5b662a5a15e7cc7814aadee19f8d139"
+source = "git+ssh://git@github.com/ssoj13/camera-rs.git?branch=main#91091081fbae5e8ed0671f956a7b08bb1fe2f044"
 dependencies = [
  "camera-core",
  "camera-egui",
@@ -2077,7 +2148,7 @@ dependencies = [
 [[package]]
 name = "camera-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/camera-rs.git?branch=main#ab89440ab5b662a5a15e7cc7814aadee19f8d139"
+source = "git+ssh://git@github.com/ssoj13/camera-rs.git?branch=main#91091081fbae5e8ed0671f956a7b08bb1fe2f044"
 dependencies = [
  "glam",
  "serde",
@@ -2086,7 +2157,7 @@ dependencies = [
 [[package]]
 name = "camera-egui"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/camera-rs.git?branch=main#ab89440ab5b662a5a15e7cc7814aadee19f8d139"
+source = "git+ssh://git@github.com/ssoj13/camera-rs.git?branch=main#91091081fbae5e8ed0671f956a7b08bb1fe2f044"
 dependencies = [
  "camera-core",
  "egui",
@@ -3253,7 +3324,7 @@ dependencies = [
 [[package]]
 name = "cuda-bindings"
 version = "0.5.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#860375a18b01f9dd928c3cd65d5ebf64490673a7"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
 dependencies = [
  "bindgen 0.72.1",
  "libloading 0.8.9",
@@ -3280,7 +3351,7 @@ dependencies = [
 [[package]]
 name = "cuda-core"
 version = "0.5.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#860375a18b01f9dd928c3cd65d5ebf64490673a7"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -3304,7 +3375,7 @@ dependencies = [
 [[package]]
 name = "cuda-core-derive"
 version = "0.5.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#860375a18b01f9dd928c3cd65d5ebf64490673a7"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3314,7 +3385,7 @@ dependencies = [
 [[package]]
 name = "cuda-core-ext"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
  "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
  "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
@@ -3326,8 +3397,18 @@ version = "0.4.0"
 source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
 dependencies = [
  "bytemuck",
- "cuda-macros",
+ "cuda-macros 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-repr 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+]
+
+[[package]]
+name = "cuda-device"
+version = "0.4.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
+dependencies = [
+ "bytemuck",
+ "cuda-macros 0.4.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-repr 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
 ]
 
 [[package]]
@@ -3337,8 +3418,8 @@ source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaa
 dependencies = [
  "cuda-artifact-finalizer",
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
- "cuda-macros",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-macros 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "half",
  "libc",
  "oxide-artifacts",
@@ -3352,10 +3433,22 @@ name = "cuda-macros"
 version = "0.4.0"
 source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
 dependencies = [
- "oxide-tile-export",
+ "oxide-tile-export 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "proc-macro2",
  "quote",
- "reserved-oxide-symbols",
+ "reserved-oxide-symbols 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "cuda-macros"
+version = "0.4.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
+dependencies = [
+ "oxide-tile-export 0.4.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "proc-macro2",
+ "quote",
+ "reserved-oxide-symbols 0.4.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
  "syn 2.0.119",
 ]
 
@@ -3367,7 +3460,7 @@ source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaa
 [[package]]
 name = "cuda-repr"
 version = "0.5.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#860375a18b01f9dd928c3cd65d5ebf64490673a7"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
 
 [[package]]
 name = "cuda-target-spec"
@@ -3377,9 +3470,9 @@ source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaa
 [[package]]
 name = "cuda-tex-device"
 version = "0.0.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
- "cuda-device",
+ "cuda-device 0.4.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
 ]
 
 [[package]]
@@ -3551,7 +3644,7 @@ checksum = "4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06"
 [[package]]
 name = "deflate-rs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 
 [[package]]
 name = "deflate64"
@@ -4278,7 +4371,7 @@ dependencies = [
 [[package]]
 name = "exr-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 dependencies = [
  "codec-simd",
  "crashdump-rs",
@@ -4295,7 +4388,7 @@ dependencies = [
 [[package]]
 name = "exr-gpu"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 dependencies = [
  "exr-core",
  "log",
@@ -4305,7 +4398,7 @@ dependencies = [
 [[package]]
 name = "exv-audio"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 dependencies = [
  "exv-format",
 ]
@@ -4313,7 +4406,7 @@ dependencies = [
 [[package]]
 name = "exv-codec"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 dependencies = [
  "codec-simd",
  "deflate-rs",
@@ -4328,7 +4421,7 @@ dependencies = [
 [[package]]
 name = "exv-format"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 dependencies = [
  "bytemuck",
  "exr-core",
@@ -4338,9 +4431,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "exv-hybrid"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
+dependencies = [
+ "av-encoder",
+ "av-player",
+ "exv-codec",
+ "exv-format",
+ "exv-video",
+ "log",
+ "rayon",
+ "vfx-primaries",
+ "vfx-transfer",
+]
+
+[[package]]
 name = "exv-tile"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 dependencies = [
  "exv-format",
  "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
@@ -4350,7 +4459,7 @@ dependencies = [
 [[package]]
 name = "exv-video"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 dependencies = [
  "box-rs",
  "codec-simd",
@@ -4589,7 +4698,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
 dependencies = [
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "fractal-core",
  "fractal-kernels-g0",
@@ -4608,7 +4717,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
 dependencies = [
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4620,7 +4729,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
 dependencies = [
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4632,7 +4741,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
 dependencies = [
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4644,7 +4753,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
 dependencies = [
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4656,7 +4765,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
 dependencies = [
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4668,7 +4777,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
 dependencies = [
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4680,7 +4789,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
 dependencies = [
  "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -5145,7 +5254,7 @@ dependencies = [
  "crunchy",
  "num-traits",
  "serde",
- "zerocopy",
+ "zerocopy 0.8.63",
 ]
 
 [[package]]
@@ -5187,6 +5296,10 @@ name = "hashbrown"
 version = "0.14.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e5274423e17b7c9fc20b6e7e208532f9b19825d82dfd615708b70edd83df41f1"
+dependencies = [
+ "ahash",
+ "allocator-api2 0.2.21",
+]
 
 [[package]]
 name = "hashbrown"
@@ -5649,7 +5762,7 @@ dependencies = [
 [[package]]
 name = "imath-rs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 
 [[package]]
 name = "imgref"
@@ -6369,7 +6482,7 @@ dependencies = [
 [[package]]
 name = "lz4-rs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/openvdb-rs.git?branch=main#ae6daa91570bbc5b54666058aa59bb31e5609c0a"
+source = "git+ssh://git@github.com/ssoj13/openvdb-rs.git?branch=main#126fc7ee8241f2e972ff5fd4201ab71ac61a5365"
 
 [[package]]
 name = "lzma-rust2"
@@ -6455,7 +6568,7 @@ dependencies = [
 [[package]]
 name = "media-rs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/media-rs.git?branch=main#6620b8b7319a6fbdfaa9354d85c67d9dfb74cf96"
+source = "git+ssh://git@github.com/ssoj13/media-rs.git?branch=main#9013992ff76d6ecd8c3b0d55a5c82fce370e9db1"
 dependencies = [
  "av-format-core",
  "av-player",
@@ -6681,6 +6794,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "nasm-rs"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "706bf8a5e8c8ddb99128c3291d31bd21f4bcde17f0f4c20ec678d85c74faa149"
+dependencies = [
+ "jobserver",
+ "log",
+]
+
+[[package]]
 name = "nb"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6749,8 +6872,9 @@ checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 [[package]]
 name = "ngx"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
+ "cuda-core-ext",
  "ngx-sys",
  "thiserror 2.0.21",
 ]
@@ -6758,7 +6882,7 @@ dependencies = [
 [[package]]
 name = "ngx-sys"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
  "nv-bindgen",
 ]
@@ -6913,7 +7037,7 @@ dependencies = [
 [[package]]
 name = "nv-bindgen"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
  "bindgen 0.72.1",
  "prettyplease 0.2.37",
@@ -6930,7 +7054,7 @@ dependencies = [
 [[package]]
 name = "nv-loader"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
  "libloading 0.8.9",
  "thiserror 2.0.21",
@@ -6940,7 +7064,7 @@ dependencies = [
 [[package]]
 name = "nv-wgpu"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
  "ash",
  "bytemuck",
@@ -6953,6 +7077,27 @@ dependencies = [
  "thiserror 2.0.21",
  "wgpu",
  "windows",
+]
+
+[[package]]
+name = "nvenc"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+dependencies = [
+ "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-core-ext",
+ "nvenc-sys",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "nvenc-sys"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+dependencies = [
+ "libloading 0.8.9",
+ "nv-bindgen",
+ "nv-loader",
 ]
 
 [[package]]
@@ -7420,7 +7565,7 @@ checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
 [[package]]
 name = "openvdb"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/openvdb-rs.git?branch=main#ae6daa91570bbc5b54666058aa59bb31e5609c0a"
+source = "git+ssh://git@github.com/ssoj13/openvdb-rs.git?branch=main#126fc7ee8241f2e972ff5fd4201ab71ac61a5365"
 dependencies = [
  "blosc-rs",
  "bytemuck",
@@ -7440,9 +7585,10 @@ checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 [[package]]
 name = "optix"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
  "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-core-ext",
  "optix-sys",
  "thiserror 2.0.21",
 ]
@@ -7450,7 +7596,7 @@ dependencies = [
 [[package]]
 name = "optix-sys"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#887b78607a162493609e7cc24058443c819b79dd"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
 dependencies = [
  "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
  "libloading 0.8.9",
@@ -7521,29 +7667,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "oxideav-av1"
-version = "0.1.21"
-source = "git+ssh://git@github.com/ssoj13/oxideav-av1.git?branch=ffrs#4eea82e84f4206f9ad943c20afbc6842f29df3a9"
+name = "oxide-tile-export"
+version = "0.4.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
 dependencies = [
- "oxideav-core",
-]
-
-[[package]]
-name = "oxideav-core"
-version = "0.1.41"
-source = "git+ssh://git@github.com/ssoj13/oxideav-core.git?branch=master#3d7f2109c3fc70e0d77c9ef3ace49cae45a38789"
-dependencies = [
- "bytemuck",
+ "serde",
  "serde_json",
  "thiserror 2.0.21",
-]
-
-[[package]]
-name = "oxideav-vp9"
-version = "0.0.13"
-source = "git+ssh://git@github.com/ssoj13/oxideav-vp9.git?branch=ffrs#554be6207396b7265f1082a8924d26b245df5755"
-dependencies = [
- "oxideav-core",
 ]
 
 [[package]]
@@ -7716,7 +7846,7 @@ checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
 [[package]]
 name = "playa-coord"
 version = "0.1.143"
-source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#0ed1acb72c91fcdaf0dbe7868c451bb8a95324c6"
+source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#5218e1faf7b1261ce8a7a9230bfe252c9df5ae03"
 dependencies = [
  "glam",
 ]
@@ -7724,7 +7854,7 @@ dependencies = [
 [[package]]
 name = "playa-engine"
 version = "0.1.143"
-source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#0ed1acb72c91fcdaf0dbe7868c451bb8a95324c6"
+source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#5218e1faf7b1261ce8a7a9230bfe252c9df5ae03"
 dependencies = [
  "alembic-rs",
  "animation",
@@ -7776,7 +7906,7 @@ dependencies = [
 [[package]]
 name = "playa-events"
 version = "0.1.143"
-source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#0ed1acb72c91fcdaf0dbe7868c451bb8a95324c6"
+source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#5218e1faf7b1261ce8a7a9230bfe252c9df5ae03"
 dependencies = [
  "appbus-rs",
  "log",
@@ -7788,7 +7918,7 @@ dependencies = [
 [[package]]
 name = "playa-graph"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#0ed1acb72c91fcdaf0dbe7868c451bb8a95324c6"
+source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#5218e1faf7b1261ce8a7a9230bfe252c9df5ae03"
 dependencies = [
  "box-rs",
  "crashdump-rs",
@@ -7806,7 +7936,7 @@ dependencies = [
 [[package]]
 name = "playa-io"
 version = "0.1.143"
-source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#0ed1acb72c91fcdaf0dbe7868c451bb8a95324c6"
+source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#5218e1faf7b1261ce8a7a9230bfe252c9df5ae03"
 dependencies = [
  "audio-decode",
  "av-format-core",
@@ -7832,7 +7962,7 @@ dependencies = [
 [[package]]
 name = "playa-player"
 version = "0.1.143"
-source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#0ed1acb72c91fcdaf0dbe7868c451bb8a95324c6"
+source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#5218e1faf7b1261ce8a7a9230bfe252c9df5ae03"
 dependencies = [
  "log",
  "lru",
@@ -7843,7 +7973,7 @@ dependencies = [
 [[package]]
 name = "playa-templates"
 version = "0.1.143"
-source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#0ed1acb72c91fcdaf0dbe7868c451bb8a95324c6"
+source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#5218e1faf7b1261ce8a7a9230bfe252c9df5ae03"
 dependencies = [
  "serde",
  "serde_json",
@@ -7852,7 +7982,7 @@ dependencies = [
 [[package]]
 name = "playa-time"
 version = "0.1.143"
-source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#0ed1acb72c91fcdaf0dbe7868c451bb8a95324c6"
+source = "git+ssh://git@github.com/ssoj13/playa.git?branch=main#5218e1faf7b1261ce8a7a9230bfe252c9df5ae03"
 dependencies = [
  "animation",
 ]
@@ -7867,7 +7997,7 @@ dependencies = [
  "combine",
  "downcast-rs 2.0.2",
  "dyn-clone",
- "hashbrown 0.17.1",
+ "hashbrown 0.14.5",
  "hi_sparse_bitset 0.10.0",
  "indexmap",
  "inventory",
@@ -8048,7 +8178,7 @@ version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
 dependencies = [
- "zerocopy",
+ "zerocopy 0.8.63",
 ]
 
 [[package]]
@@ -8140,7 +8270,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ad9c5423459fa2f729b8d9235fab810aa29628b171467744fc86d21460ad70d"
 dependencies = [
  "anyhow",
- "itertools 0.15.0",
+ "itertools 0.13.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -8149,7 +8279,7 @@ dependencies = [
 [[package]]
 name = "pt-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "bytemuck",
  "glam",
@@ -8159,7 +8289,7 @@ dependencies = [
 [[package]]
 name = "pt-denoise-oidn"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "anyhow",
  "burn",
@@ -8176,7 +8306,7 @@ dependencies = [
 [[package]]
 name = "pt-integrator"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "half",
  "pt-core",
@@ -8186,14 +8316,14 @@ dependencies = [
 [[package]]
 name = "pt-nv-interop"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "ash",
  "bytemuck",
  "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
  "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
  "cuda-core-ext",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "cuda-tex-device",
  "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
@@ -8415,7 +8545,7 @@ checksum = "a611d15b50743feb4c76b7d03edcb0e64f399c26961e4efe6975bc398be6aa3d"
 [[package]]
 name = "rans-rs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#f59565b69f9386083bf5b7c8b82e86bafa25c84d"
+source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 
 [[package]]
 name = "rapidhash"
@@ -8424,6 +8554,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5da7e78a036ce858e8d55b7e7dc8ba3a88b78350fd2155d3591bbd966b58589e"
 dependencies = [
  "rustversion",
+]
+
+[[package]]
+name = "rav1d"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1932f060d5e7bd49dc9f8b272c1dc5e9ce0ffe141c28be900265d3989b36c9ed"
+dependencies = [
+ "assert_matches",
+ "atomig",
+ "bitflags 2.13.2",
+ "cc",
+ "cfg-if",
+ "libc",
+ "nasm-rs",
+ "parking_lot",
+ "paste",
+ "raw-cpuid",
+ "strum",
+ "to_method",
+ "zerocopy 0.7.35",
 ]
 
 [[package]]
@@ -8672,7 +8823,7 @@ checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 [[package]]
 name = "render-color"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "log",
  "serde",
@@ -8683,7 +8834,7 @@ dependencies = [
 [[package]]
 name = "render-color-gpu"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "bytemuck",
  "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
@@ -8695,7 +8846,7 @@ dependencies = [
 [[package]]
 name = "render-env"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "bytemuck",
  "image",
@@ -8706,7 +8857,7 @@ dependencies = [
 [[package]]
 name = "render-settings"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
  "serde",
 ]
@@ -8721,6 +8872,11 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 name = "reserved-oxide-symbols"
 version = "0.4.0"
 source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+
+[[package]]
+name = "reserved-oxide-symbols"
+version = "0.4.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
 
 [[package]]
 name = "rgb"
@@ -9223,7 +9379,7 @@ dependencies = [
 [[package]]
 name = "sl-app"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "box-rs",
@@ -9245,7 +9401,7 @@ dependencies = [
 [[package]]
 name = "sl-chrome"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "egui",
  "indexmap",
@@ -9259,7 +9415,7 @@ dependencies = [
 [[package]]
 name = "sl-config"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "egui",
  "serde",
@@ -9269,7 +9425,7 @@ dependencies = [
 [[package]]
 name = "sl-controls"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "curves",
  "egui",
@@ -9280,7 +9436,7 @@ dependencies = [
 [[package]]
 name = "sl-dataview"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "egui",
  "serde",
@@ -9290,7 +9446,7 @@ dependencies = [
 [[package]]
 name = "sl-dev"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "crashdump-rs",
@@ -9308,7 +9464,7 @@ dependencies = [
 [[package]]
 name = "sl-panels"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "box-rs",
  "egui",
@@ -9323,7 +9479,7 @@ dependencies = [
 [[package]]
 name = "sl-splash"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "egui",
  "epaint_default_fonts",
@@ -9338,7 +9494,7 @@ dependencies = [
 [[package]]
 name = "sl-studio"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "anyhow",
  "appbus-rs",
@@ -9386,7 +9542,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-browser"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9401,7 +9557,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "animation",
  "bytemuck",
@@ -9430,7 +9586,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-doc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "animation",
  "appbus-rs",
@@ -9446,7 +9602,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-export"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "bytemuck",
@@ -9472,7 +9628,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-inspector"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9489,7 +9645,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-jobs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9505,7 +9661,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-materials"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9521,7 +9677,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-outliner"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9538,7 +9694,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-render"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "bytemuck",
  "crashdump-rs",
@@ -9562,7 +9718,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-scene"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "animation",
  "appbus-rs",
@@ -9583,7 +9739,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-settings"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9600,7 +9756,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-takes"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9615,7 +9771,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-timeline"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "curves",
@@ -9635,7 +9791,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "camera",
@@ -9652,7 +9808,7 @@ dependencies = [
 [[package]]
 name = "sl-timeline"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "egui",
  "exr-core",
@@ -9670,7 +9826,7 @@ dependencies = [
 [[package]]
 name = "sl-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -9696,7 +9852,7 @@ dependencies = [
 [[package]]
 name = "sl-window"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "appbus-rs",
  "crashdump-rs",
@@ -9891,9 +10047,9 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 [[package]]
 name = "standard-surface-bsdf"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#115aa2c7376c9c860c577a83faa3568e7e09b2db"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
 dependencies = [
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "libm",
 ]
 
@@ -10301,6 +10457,12 @@ name = "tinyvec"
 version = "1.13.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
+
+[[package]]
+name = "to_method"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c7c4ceeeca15c8384bbc3e011dbd8fccb7f068a440b752b7d9b32ceb0ca0e2e8"
 
 [[package]]
 name = "tokio"
@@ -10913,7 +11075,7 @@ dependencies = [
 [[package]]
 name = "usd-ar"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "log",
  "once_cell",
@@ -10927,7 +11089,7 @@ dependencies = [
 [[package]]
 name = "usd-arch"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "libc",
  "web-time",
@@ -10936,7 +11098,7 @@ dependencies = [
 [[package]]
 name = "usd-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "once_cell",
  "ordered-float",
@@ -10959,7 +11121,7 @@ dependencies = [
 [[package]]
 name = "usd-geom"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "log",
  "once_cell",
@@ -10975,7 +11137,7 @@ dependencies = [
 [[package]]
 name = "usd-gf"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "half",
  "num-traits",
@@ -10986,7 +11148,7 @@ dependencies = [
 [[package]]
 name = "usd-js"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "serde_json",
 ]
@@ -10994,7 +11156,7 @@ dependencies = [
 [[package]]
 name = "usd-kind"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "log",
  "usd-plug",
@@ -11004,7 +11166,7 @@ dependencies = [
 [[package]]
 name = "usd-pcp"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "bitflags 2.13.2",
  "log",
@@ -11022,7 +11184,7 @@ dependencies = [
 [[package]]
 name = "usd-plug"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "glob",
  "log",
@@ -11035,7 +11197,7 @@ dependencies = [
 [[package]]
 name = "usd-sdf"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "alembic-rs",
  "bitflags 2.13.2",
@@ -11067,7 +11229,7 @@ dependencies = [
 [[package]]
 name = "usd-tf"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "crashdump-rs",
  "glob",
@@ -11081,7 +11243,7 @@ dependencies = [
 [[package]]
 name = "usd-trace"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "once_cell",
  "parking_lot",
@@ -11094,7 +11256,7 @@ dependencies = [
 [[package]]
 name = "usd-ts"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "num-traits",
  "usd-gf",
@@ -11105,7 +11267,7 @@ dependencies = [
 [[package]]
 name = "usd-vt"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "usd-gf",
  "usd-tf",
@@ -11114,7 +11276,7 @@ dependencies = [
 [[package]]
 name = "usd-work"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#591f990e476694f01e36beccfc726666f8e9046c"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
 dependencies = [
  "crashdump-rs",
  "log",
@@ -11455,7 +11617,7 @@ dependencies = [
 [[package]]
 name = "video-io"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/video-io-rs.git?branch=main#96c193b319c0d2dfad71d7ab237029172156f2ec"
+source = "git+ssh://git@github.com/ssoj13/video-io-rs.git?branch=main#9b110c336d894a75c85dffb91094bd232016c753"
 dependencies = [
  "av-codec",
  "av-codec-core",
@@ -11469,6 +11631,7 @@ dependencies = [
  "av-util-samplefmt",
  "exv-codec",
  "exv-format",
+ "exv-hybrid",
  "exv-video",
  "half",
  "image",
@@ -11483,7 +11646,7 @@ dependencies = [
 [[package]]
 name = "video-io-egui"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#f7929e3116cf68a7d5b0f0f6c6a7aaf7300feb9a"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
 dependencies = [
  "egui",
  "serde",
@@ -11518,7 +11681,7 @@ dependencies = [
  "crashdump-rs",
  "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
  "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-device",
+ "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "cuda-host",
  "curves",
  "egui",
@@ -12546,11 +12709,32 @@ checksum = "6df3dc4292935e51816d896edcd52aa30bc297907c26167fec31e2b0c6a32524"
 
 [[package]]
 name = "zerocopy"
+version = "0.7.35"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b9b4fd18abc82b8136838da5d50bae7bdea537c574d8dc1a34ed098d6c166f0"
+dependencies = [
+ "byteorder",
+ "zerocopy-derive 0.7.35",
+]
+
+[[package]]
+name = "zerocopy"
 version = "0.8.63"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e5fe1f8f1b06191a00962174c61aa5005e0bb391a6d80d07e24d115c01a92ed8"
 dependencies = [
- "zerocopy-derive",
+ "zerocopy-derive 0.8.63",
+]
+
+[[package]]
+name = "zerocopy-derive"
+version = "0.7.35"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fa4f8080344d4671fb4e831a13ad1e68092748387dfc4f55e356242fae12ce3e"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
 ]
 
 [[package]]

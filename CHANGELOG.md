@@ -2,6 +2,8 @@
 
 ## 2026-11-30
 
+- **Git Dependency Sync & Docs Refresh (`Cargo.lock`, `README.md`, `AGENTS.md`)**:
+  - Updated `ssoj13/*` git refs (`egui-widgets-rs@0075c458`, `exr-rs@14f08e4f`, `render-rs@998cf4c3`, `media-rs@9013992f`, `nv-rs@6bb9bf71`, `appbus-rs@85089794`, `camera-rs@91091081`, `ffmpeg-rs@738123e7`, `video-io-rs@9b110c33`, `playa@5218e1fa`, `usd-rs@ff3171ea`, `openvdb-rs@126fc7ee`; kept compatible `burn_b@70cc2de3` / `cubecl_b@4953c46d` / `cubek_b@378a4cb5` pins) and verified `FRAC_ALLOW_PLAIN_CARGO=1 cargo check --all-targets` and `mdbook build`.
 - **Modular `sl-studio` (`preset-warpbro`), Zero-Copy GPU OCIO & `gpu-info-rs 0.1.3` (`d3e5910`, `egui-widgets-rs@f7929e3`)**:
   - Enabled explicit `sl-studio` `features = ["preset-warpbro"]` in `Cargo.toml` following `sl-studio`'s switch to `default = []`, picking up zero-copy GPU texture-to-texture OCIO (`GpuTextureColorPass`) from `sl-studio@f7929e3`.
   - Unified `gpu-info` to crates.io `gpu-info-rs = "0.1.3"` and removed the `[patch.crates-io]` git override for `gpu-info-rs`.
