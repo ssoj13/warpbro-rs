@@ -11,7 +11,7 @@ path = "src/main.rs"
 default = []
 
 [dependencies]
-sl-studio = { git = "ssh://git@github.com/ssoj13/egui-widgets-rs.git", branch = "main" }
+sl-studio = { git = "ssh://git@github.com/ssoj13/egui-widgets-rs.git", branch = "main", features = ["preset-warpbro"] }
 animation = { git = "ssh://git@github.com/ssoj13/animation-rs.git", branch = "main" }
 # The fractal path tracer shared with ofx-rs: parameter ABI and sampling, and the CUDA kernels
 # (built into this binary through #[cuda_module]).
@@ -29,7 +29,7 @@ pt-nv-interop = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "m
 optix = { git = "ssh://git@github.com/ssoj13/nv-rs.git", branch = "main" }
 nv-wgpu = { git = "ssh://git@github.com/ssoj13/nv-rs.git", branch = "main" }
 ngx = { git = "ssh://git@github.com/ssoj13/nv-rs.git", branch = "main" }
-gpu-info = { package = "gpu-info-rs", version = "0.1.1", default-features = false, features = ["wgpu"] }
+gpu-info = { package = "gpu-info-rs", version = "0.1.3", default-features = false, features = ["wgpu"] }
 wgpu = "30"
 curves = { git = "ssh://git@github.com/ssoj13/curves-rs.git", branch = "main", features = ["serde"] }
 egui = "0.36"
@@ -45,9 +45,6 @@ crashdump = { package = "crashdump-rs", git = "ssh://git@github.com/ssoj13/crash
 
 [dev-dependencies]
 standard-surface-bsdf = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "main", features = ["cuda-math"] }
-
-[patch.crates-io]
-gpu-info-rs = { git = "ssh://git@github.com/ssoj13/gpu-info-rs.git", branch = "main" }
 
 [patch."https://github.com/ssoj13/cuda-rust_b.git"]
 cuda-device = { git = "ssh://git@github.com/ssoj13/cuda-rust_b.git", branch = "main" }
