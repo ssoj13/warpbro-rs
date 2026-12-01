@@ -207,9 +207,10 @@ IoService thread: settings / scenes / bookmarks (tmp + rename), frame and window
   the diagnostics wake mutex.
 - A pending shader ticket must not consume the render worker with an inline driver compile; failures
   remain terminal for that ticket. The compiler is separate from the sole owner of render targets.
-- Pipeline-cache persistence is driver-specific. The gpu-info dependency (`bb476cdc`, `>= f845ac88`)
-  retains the cache-persistence guard fix and provides `gpu_info::create_compute_pipeline` /
-  `create_render_pipeline` used across `sl-studio-render` and `examples/pipeline_cache_probe.rs`.
+- Pipeline-cache persistence is driver-specific. `gpu-info` is unified on crates.io `gpu-info-rs = "0.1.3"`
+  (no `[patch.crates-io]` git override), retaining the cache-persistence guard fix and providing
+  `gpu_info::create_compute_pipeline` / `create_render_pipeline` used across `sl-studio-render` and
+  `examples/pipeline_cache_probe.rs`.
   Verify accepted cache contents and reuse across restart; a large old disk file alone proves neither.
 - UI/REST admission must use reliable Playa EventBus `try_emit` (upstream `72ed08b`); do not add a
   parallel application queue or fall back to an emitter that evicts accepted actions on overflow.
@@ -258,6 +259,7 @@ IoService thread: settings / scenes / bookmarks (tmp + rename), frame and window
 
 ## Changelog
 
+- **2026-11-30**: Adopted explicit `sl-studio` `features = ["preset-warpbro"]` (`d3e5910`, `egui-widgets-rs@f7929e3`) with zero-copy GPU OCIO (`GpuTextureColorPass`) and unified `gpu-info` onto crates.io `gpu-info-rs = "0.1.3"` (removed `[patch.crates-io]` `gpu-info-rs` override).
 - **2026-11-18**: Synced `sl-studio` (`9b14666`) & `nv-rs` (`887b786`), added `nvngx_dlss.dll` staging in `bootstrap.py` (`build` / `install`), and updated `docs/` (`workspace.md`, `render-profiles.md`) + `CHANGELOG.md` for the unified color-coded `SlimSlider` settings, zero-jump bottom viewport toolbar, canonical 3-column dock layout (`LAYOUT_FILE_VERSION = 2`), and DLSS progressive display + DLL discovery.
 - **2026-11-11 (late)**: plan1 P1 + B5 on branch `fix/node-prepare-device`, with egui-widgets-rs branch `warpbro/node-prepare` (on `rename/ac-sl`): `NodeTypeSpec::prepare` + `CustomBranches` (formula parsed once per scene build), `FractalParams`, fallible `fractal_preset`/`edit_fractal`; `ComputeEngine::device_name(backend)`, device per film, `Frame::renderer` label; migrated to `sl-*` crate names. Lands after the egui rename merge.
 - **2026-11-11 (later)**: plan1 wave D, pushed before its test run on the operator's word: Mandelbox/KIFS clips from parameters (the Mandelbox clip cut even the scale-2 preset's corners), ranges aligned with the estimator clamps, Astrolabe teeth rounding, Mandelbox inner-radius floor. Then verified: `fractal_node::tests` 8 passed.

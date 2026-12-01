@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30
+
+- **Modular `sl-studio` (`preset-warpbro`), Zero-Copy GPU OCIO & `gpu-info-rs 0.1.3` (`d3e5910`, `egui-widgets-rs@f7929e3`)**:
+  - Enabled explicit `sl-studio` `features = ["preset-warpbro"]` in `Cargo.toml` following `sl-studio`'s switch to `default = []`, picking up zero-copy GPU texture-to-texture OCIO (`GpuTextureColorPass`) from `sl-studio@f7929e3`.
+  - Unified `gpu-info` to crates.io `gpu-info-rs = "0.1.3"` and removed the `[patch.crates-io]` git override for `gpu-info-rs`.
+
 ## 2026-11-18
 
 - **Studio UI, Dock Layout, Bottom Toolbar & DLSS Runtime (`egui-widgets-rs@9b14666`, `nv-rs@887b786`)**:
