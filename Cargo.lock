@@ -297,7 +297,7 @@ checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 [[package]]
 name = "appbus-rs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/appbus-rs.git?branch=main#8508979437a7e336f91892aaaa793918ae2592c9"
+source = "git+ssh://git@github.com/ssoj13/appbus-rs.git?branch=main#6b8c3d890ebd8b03100d12be4b2771b50517077b"
 dependencies = [
  "getrandom 0.3.4",
  "serde",
@@ -1023,7 +1023,7 @@ dependencies = [
  "av-util-frame",
  "av-util-math",
  "av-util-pixfmt",
- "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-core",
  "log",
  "nvenc",
 ]
@@ -1045,7 +1045,7 @@ dependencies = [
  "av-util-frame",
  "av-util-hwcontext",
  "av-util-pixfmt",
- "gpu-info-rs 0.1.3 (git+ssh://git@github.com/ssoj13/gpu-info-rs.git?branch=main)",
+ "gpu-info-rs 0.1.4 (git+ssh://git@github.com/ssoj13/gpu-info-rs.git?branch=main)",
  "log",
  "rayon",
  "smallvec",
@@ -1643,8 +1643,8 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 
 [[package]]
 name = "burn"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-core",
  "burn-linalg",
@@ -1658,8 +1658,8 @@ dependencies = [
 
 [[package]]
 name = "burn-autodiff"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-std",
@@ -1673,8 +1673,8 @@ dependencies = [
 
 [[package]]
 name = "burn-backend"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-std",
  "cubecl",
@@ -1691,8 +1691,8 @@ dependencies = [
 
 [[package]]
 name = "burn-backend-extension"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1701,8 +1701,8 @@ dependencies = [
 
 [[package]]
 name = "burn-core"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-backend-extension",
@@ -1729,8 +1729,8 @@ dependencies = [
 
 [[package]]
 name = "burn-cpu"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-cubecl",
@@ -1739,8 +1739,8 @@ dependencies = [
 
 [[package]]
 name = "burn-cubecl"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-cubecl-fusion",
@@ -1758,8 +1758,8 @@ dependencies = [
 
 [[package]]
 name = "burn-cubecl-fusion"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-fusion",
@@ -1776,8 +1776,8 @@ dependencies = [
 
 [[package]]
 name = "burn-cuda"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-cubecl",
@@ -1786,8 +1786,8 @@ dependencies = [
 
 [[package]]
 name = "burn-derive"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-einsum",
  "derive-new",
@@ -1799,7 +1799,7 @@ dependencies = [
 [[package]]
 name = "burn-device"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "burn",
  "cubecl-runtime",
@@ -1812,8 +1812,8 @@ dependencies = [
 
 [[package]]
 name = "burn-dispatch"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-autodiff",
  "burn-backend",
@@ -1826,13 +1826,13 @@ dependencies = [
 
 [[package]]
 name = "burn-einsum"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 
 [[package]]
 name = "burn-flex"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-ir",
@@ -1848,8 +1848,8 @@ dependencies = [
 
 [[package]]
 name = "burn-fusion"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-ir",
@@ -1864,8 +1864,8 @@ dependencies = [
 
 [[package]]
 name = "burn-ir"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-std",
@@ -1875,8 +1875,8 @@ dependencies = [
 
 [[package]]
 name = "burn-linalg"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-core",
  "burn-cubecl",
@@ -1887,8 +1887,8 @@ dependencies = [
 
 [[package]]
 name = "burn-nn"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-core",
  "burn-linalg",
@@ -1897,8 +1897,8 @@ dependencies = [
 
 [[package]]
 name = "burn-optim"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-core",
  "burn-derive",
@@ -1912,8 +1912,8 @@ dependencies = [
 
 [[package]]
 name = "burn-pack"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-std",
  "byteorder",
@@ -1923,8 +1923,8 @@ dependencies = [
 
 [[package]]
 name = "burn-rocm"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-cubecl",
@@ -1933,8 +1933,8 @@ dependencies = [
 
 [[package]]
 name = "burn-signal"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-autodiff",
  "burn-core",
@@ -1945,8 +1945,8 @@ dependencies = [
 
 [[package]]
 name = "burn-std"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1970,8 +1970,8 @@ dependencies = [
 
 [[package]]
 name = "burn-store"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-core",
  "burn-pack",
@@ -1987,8 +1987,8 @@ dependencies = [
 
 [[package]]
 name = "burn-tensor"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-derive",
@@ -2003,8 +2003,8 @@ dependencies = [
 
 [[package]]
 name = "burn-vision"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "aligned-vec",
  "bon",
@@ -2023,8 +2023,8 @@ dependencies = [
 
 [[package]]
 name = "burn-wgpu"
-version = "0.22.0"
-source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#70cc2de33ee5d7f45ca20a795b266dd222113278"
+version = "0.22.1"
+source = "git+ssh://git@github.com/ssoj13/burn_b.git?branch=main#7bfa3629d7ddf61a4183e25a47491e7a332d6d5b"
 dependencies = [
  "burn-backend",
  "burn-cubecl",
@@ -2664,8 +2664,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "cubecl-core",
  "cubecl-cpu",
@@ -2682,8 +2682,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-common"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bytemuck",
  "cfg_aliases",
@@ -2705,8 +2705,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-core"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bitflags 2.13.2",
  "bytemuck",
@@ -2734,8 +2734,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-cpp"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bytemuck",
  "cubecl-common",
@@ -2757,8 +2757,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-cpu"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bytemuck",
  "crossbeam-utils",
@@ -2779,8 +2779,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-cuda"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bytemuck",
  "cubecl-common",
@@ -2799,11 +2799,12 @@ dependencies = [
 
 [[package]]
 name = "cubecl-environment"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "async-channel",
  "backtrace",
+ "branches",
  "bytemuck",
  "bytes",
  "cfg-if",
@@ -2836,8 +2837,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-hip"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bytemuck",
  "cubecl-common",
@@ -2868,8 +2869,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-ir"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bumpalo",
  "cubecl-common",
@@ -2899,8 +2900,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-llvm"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "cc",
  "cubecl-core",
@@ -2918,8 +2919,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-macros"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "darling 0.24.1",
  "derive-new",
@@ -2935,8 +2936,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-macros-internal"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "darling 0.24.1",
  "inflections",
@@ -2947,8 +2948,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-metal"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "block2 0.6.2",
  "bytemuck",
@@ -2971,8 +2972,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-monitoring"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "cfg_aliases",
  "cubecl-ir",
@@ -2984,8 +2985,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-opt"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "cubecl-common",
  "cubecl-core",
@@ -3006,8 +3007,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-runtime"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "buildid",
  "bytemuck",
@@ -3036,8 +3037,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-server"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "buildid",
  "bytemuck",
@@ -3064,8 +3065,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-spirv"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bitflags 2.13.2",
  "cubecl-common",
@@ -3087,8 +3088,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-std"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "cubecl-common",
  "cubecl-core",
@@ -3104,8 +3105,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-wgpu"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "bytemuck",
  "cfg-if",
@@ -3135,8 +3136,8 @@ dependencies = [
 
 [[package]]
 name = "cubecl-zspace"
-version = "0.11.0"
-source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#4953c46dc865366b8db21649c39e51d22923f409"
+version = "0.11.4"
+source = "git+ssh://git@github.com/ssoj13/cubecl_b.git?branch=main#f9be9a6c01e8d275afbfa1044c257c047f44e6f6"
 dependencies = [
  "derive-new",
  "serde",
@@ -3145,8 +3146,8 @@ dependencies = [
 
 [[package]]
 name = "cubek"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "cubecl",
  "cubek-attention",
@@ -3163,8 +3164,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-attention"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "bytemuck",
  "cubecl",
@@ -3177,8 +3178,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-convolution"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "bytemuck",
  "cubecl",
@@ -3193,8 +3194,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-fft"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "cubecl",
  "thiserror 2.0.21",
@@ -3202,8 +3203,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-interpolate"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "cubecl",
  "cubecl-common",
@@ -3215,8 +3216,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-matmul"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "bytemuck",
  "cubecl",
@@ -3229,8 +3230,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-pool"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "cubecl",
  "cubecl-common",
@@ -3239,8 +3240,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-quant"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "cubecl",
  "cubecl-common",
@@ -3251,8 +3252,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-random"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "cubecl",
  "cubecl-common",
@@ -3266,8 +3267,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-reduce"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "cubecl",
  "cubek-std",
@@ -3279,8 +3280,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-std"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "cubecl",
  "cubecl-common",
@@ -3289,8 +3290,8 @@ dependencies = [
 
 [[package]]
 name = "cubek-tile"
-version = "0.3.0"
-source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#378a4cb5e858aa0ffaa2a4ba62395b27c40a7779"
+version = "0.3.1"
+source = "git+ssh://git@github.com/ssoj13/cubek_b.git?branch=main#ab929298ad437a11ed7f8ad5653974e5f684035e"
 dependencies = [
  "bytemuck",
  "cubecl",
@@ -3301,8 +3302,8 @@ dependencies = [
 
 [[package]]
 name = "cuda-artifact-finalizer"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "libnvvm-sys",
  "nvjitlink-sys",
@@ -3315,16 +3316,7 @@ dependencies = [
 [[package]]
 name = "cuda-bindings"
 version = "0.5.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
-dependencies = [
- "libloading 0.8.9",
- "serde_json",
-]
-
-[[package]]
-name = "cuda-bindings"
-version = "0.5.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "bindgen 0.72.1",
  "libloading 0.8.9",
@@ -3337,27 +3329,13 @@ dependencies = [
 [[package]]
 name = "cuda-core"
 version = "0.5.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "anyhow",
  "bytemuck",
- "cuda-bindings 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-core-derive 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-repr 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "half",
- "oxide-artifacts",
-]
-
-[[package]]
-name = "cuda-core"
-version = "0.5.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
-dependencies = [
- "anyhow",
- "bytemuck",
- "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-core-derive 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-repr 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-bindings",
+ "cuda-core-derive",
+ "cuda-repr",
  "half",
  "oxide-artifacts",
 ]
@@ -3365,17 +3343,7 @@ dependencies = [
 [[package]]
 name = "cuda-core-derive"
 version = "0.5.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "cuda-core-derive"
-version = "0.5.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3385,41 +3353,31 @@ dependencies = [
 [[package]]
 name = "cuda-core-ext"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
- "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-bindings",
+ "cuda-core",
 ]
 
 [[package]]
 name = "cuda-device"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "bytemuck",
- "cuda-macros 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-repr 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
-]
-
-[[package]]
-name = "cuda-device"
-version = "0.4.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
-dependencies = [
- "bytemuck",
- "cuda-macros 0.4.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-repr 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-macros",
+ "cuda-repr",
 ]
 
 [[package]]
 name = "cuda-host"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "cuda-artifact-finalizer",
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-macros 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
+ "cuda-macros",
  "half",
  "libc",
  "oxide-artifacts",
@@ -3430,55 +3388,38 @@ dependencies = [
 
 [[package]]
 name = "cuda-macros"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
- "oxide-tile-export 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "oxide-tile-export",
  "proc-macro2",
  "quote",
- "reserved-oxide-symbols 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "cuda-macros"
-version = "0.4.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
-dependencies = [
- "oxide-tile-export 0.4.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "proc-macro2",
- "quote",
- "reserved-oxide-symbols 0.4.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "reserved-oxide-symbols",
  "syn 2.0.119",
 ]
 
 [[package]]
 name = "cuda-repr"
 version = "0.5.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
-
-[[package]]
-name = "cuda-repr"
-version = "0.5.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 
 [[package]]
 name = "cuda-target-spec"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 
 [[package]]
 name = "cuda-tex-device"
 version = "0.0.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
- "cuda-device 0.4.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-device",
 ]
 
 [[package]]
 name = "cuda-toolkit-discovery"
-version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 
 [[package]]
 name = "cudarc"
@@ -4452,7 +4393,7 @@ version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/exr-rs.git?branch=main#14f08e4f85e81d32b351e45b61443bca9af9c079"
 dependencies = [
  "exv-format",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "rayon",
 ]
 
@@ -4686,7 +4627,7 @@ dependencies = [
 [[package]]
 name = "fractal-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
  "pt-integrator",
  "standard-surface-bsdf",
@@ -4695,10 +4636,10 @@ dependencies = [
 [[package]]
 name = "fractal-kernels"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "fractal-core",
  "fractal-kernels-g0",
@@ -4714,10 +4655,10 @@ dependencies = [
 [[package]]
 name = "fractal-kernels-g0"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4726,10 +4667,10 @@ dependencies = [
 [[package]]
 name = "fractal-kernels-g1"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4738,10 +4679,10 @@ dependencies = [
 [[package]]
 name = "fractal-kernels-g2"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4750,10 +4691,10 @@ dependencies = [
 [[package]]
 name = "fractal-kernels-g3"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4762,10 +4703,10 @@ dependencies = [
 [[package]]
 name = "fractal-kernels-g4"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4774,10 +4715,10 @@ dependencies = [
 [[package]]
 name = "fractal-kernels-g5"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -4786,10 +4727,10 @@ dependencies = [
 [[package]]
 name = "fractal-kernels-g6"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#799a5c8a1d7ffb63e2a0559eefacc2b3694ed740"
+source = "git+ssh://git@github.com/ssoj13/fractal-rs.git?branch=main#a74abbb0601aff75006edbb46da20d89145df5b9"
 dependencies = [
- "cuda-core 0.5.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "fractal-core",
  "standard-surface-bsdf",
@@ -5167,9 +5108,9 @@ dependencies = [
 
 [[package]]
 name = "gpu-info-rs"
-version = "0.1.3"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "513ef8ac88f49c0778c0dcc02ff6b63d4c021032401925c580bc2a949923a09c"
+checksum = "300c80983ebd879582941b39cfde1c444bddfbd2c1a9b3b935f78fae5329e58d"
 dependencies = [
  "ash",
  "bytemuck",
@@ -5191,8 +5132,8 @@ dependencies = [
 
 [[package]]
 name = "gpu-info-rs"
-version = "0.1.3"
-source = "git+ssh://git@github.com/ssoj13/gpu-info-rs.git?branch=main#c1bcead7a51a48c8f9b4af95322ebf3e93585410"
+version = "0.1.4"
+source = "git+ssh://git@github.com/ssoj13/gpu-info-rs.git?branch=main#03f93d965070dd3617944e29b65d700a57a5ae6a"
 dependencies = [
  "ash",
  "bytemuck",
@@ -6331,8 +6272,8 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "libnvvm-sys"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "cuda-target-spec",
  "cuda-toolkit-discovery",
@@ -6578,7 +6519,7 @@ dependencies = [
  "bytemuck",
  "exr-core",
  "exr-gpu",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "half",
  "imath-rs",
  "lcms-rs",
@@ -6872,7 +6813,7 @@ checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 [[package]]
 name = "ngx"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
  "cuda-core-ext",
  "ngx-sys",
@@ -6882,7 +6823,7 @@ dependencies = [
 [[package]]
 name = "ngx-sys"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
  "nv-bindgen",
 ]
@@ -7037,7 +6978,7 @@ dependencies = [
 [[package]]
 name = "nv-bindgen"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
  "bindgen 0.72.1",
  "prettyplease 0.2.37",
@@ -7054,7 +6995,7 @@ dependencies = [
 [[package]]
 name = "nv-loader"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
  "libloading 0.8.9",
  "thiserror 2.0.21",
@@ -7064,14 +7005,14 @@ dependencies = [
 [[package]]
 name = "nv-wgpu"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
  "ash",
  "bytemuck",
- "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-bindings",
+ "cuda-core",
  "cuda-core-ext",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "half",
  "libc",
  "thiserror 2.0.21",
@@ -7082,9 +7023,9 @@ dependencies = [
 [[package]]
 name = "nvenc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
- "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-core",
  "cuda-core-ext",
  "nvenc-sys",
  "thiserror 2.0.21",
@@ -7093,7 +7034,7 @@ dependencies = [
 [[package]]
 name = "nvenc-sys"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
  "libloading 0.8.9",
  "nv-bindgen",
@@ -7102,8 +7043,8 @@ dependencies = [
 
 [[package]]
 name = "nvjitlink-sys"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "cuda-toolkit-discovery",
  "libloading 0.8.9",
@@ -7585,9 +7526,9 @@ checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 [[package]]
 name = "optix"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
- "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-core",
  "cuda-core-ext",
  "optix-sys",
  "thiserror 2.0.21",
@@ -7596,9 +7537,9 @@ dependencies = [
 [[package]]
 name = "optix-sys"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6bb9bf7179e40e2609a720cd6361341b20419537"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#2ce569b408de70db4f0764f7ededaf7908f6e88d"
 dependencies = [
- "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-bindings",
  "libloading 0.8.9",
  "nv-bindgen",
  "nv-loader",
@@ -7658,18 +7599,8 @@ dependencies = [
 
 [[package]]
 name = "oxide-tile-export"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "oxide-tile-export"
-version = "0.4.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 dependencies = [
  "serde",
  "serde_json",
@@ -7869,7 +7800,7 @@ dependencies = [
  "enum_dispatch",
  "glam",
  "glob",
- "gpu-info-rs 0.1.3 (git+ssh://git@github.com/ssoj13/gpu-info-rs.git?branch=main)",
+ "gpu-info-rs 0.1.4 (git+ssh://git@github.com/ssoj13/gpu-info-rs.git?branch=main)",
  "half",
  "lazy_static",
  "log",
@@ -8270,7 +8201,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ad9c5423459fa2f729b8d9235fab810aa29628b171467744fc86d21460ad70d"
 dependencies = [
  "anyhow",
- "itertools 0.13.0",
+ "itertools 0.15.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -8279,7 +8210,7 @@ dependencies = [
 [[package]]
 name = "pt-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "bytemuck",
  "glam",
@@ -8289,7 +8220,7 @@ dependencies = [
 [[package]]
 name = "pt-denoise-oidn"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "anyhow",
  "burn",
@@ -8297,7 +8228,7 @@ dependencies = [
  "burn-wgpu",
  "bytemuck",
  "cubecl-wgpu",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "log",
  "oidn-rs",
  "wgpu",
@@ -8306,7 +8237,7 @@ dependencies = [
 [[package]]
 name = "pt-integrator"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "half",
  "pt-core",
@@ -8316,17 +8247,17 @@ dependencies = [
 [[package]]
 name = "pt-nv-interop"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "ash",
  "bytemuck",
- "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
+ "cuda-bindings",
+ "cuda-core",
  "cuda-core-ext",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-device",
  "cuda-host",
  "cuda-tex-device",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "half",
  "log",
  "nv-wgpu",
@@ -8338,8 +8269,8 @@ dependencies = [
 
 [[package]]
 name = "ptx-parse"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 
 [[package]]
 name = "pulp"
@@ -8823,7 +8754,7 @@ checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 [[package]]
 name = "render-color"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "log",
  "serde",
@@ -8834,10 +8765,10 @@ dependencies = [
 [[package]]
 name = "render-color-gpu"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "bytemuck",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "render-color",
  "vfx-ocio",
  "wgpu",
@@ -8846,7 +8777,7 @@ dependencies = [
 [[package]]
 name = "render-env"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "bytemuck",
  "image",
@@ -8857,7 +8788,7 @@ dependencies = [
 [[package]]
 name = "render-settings"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
  "serde",
 ]
@@ -8870,13 +8801,8 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 
 [[package]]
 name = "reserved-oxide-symbols"
-version = "0.4.0"
-source = "git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main#42cc04edaacd59e2e2a11008b9137c1807370cbb"
-
-[[package]]
-name = "reserved-oxide-symbols"
-version = "0.4.0"
-source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#928b8b180326eee4b1d39a43ebed3f77ab57be0a"
+version = "0.5.0"
+source = "git+https://github.com/NVIDIA/cuda-rust.git?branch=main#a7a56ffebbadaf6a590792c8dec5b591283a3501"
 
 [[package]]
 name = "rgb"
@@ -9379,7 +9305,7 @@ dependencies = [
 [[package]]
 name = "sl-app"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "box-rs",
@@ -9401,7 +9327,7 @@ dependencies = [
 [[package]]
 name = "sl-chrome"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "egui",
  "indexmap",
@@ -9415,7 +9341,7 @@ dependencies = [
 [[package]]
 name = "sl-config"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "egui",
  "serde",
@@ -9425,7 +9351,7 @@ dependencies = [
 [[package]]
 name = "sl-controls"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "curves",
  "egui",
@@ -9436,7 +9362,7 @@ dependencies = [
 [[package]]
 name = "sl-dataview"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "egui",
  "serde",
@@ -9446,7 +9372,7 @@ dependencies = [
 [[package]]
 name = "sl-dev"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "crashdump-rs",
@@ -9464,7 +9390,7 @@ dependencies = [
 [[package]]
 name = "sl-panels"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "box-rs",
  "egui",
@@ -9479,7 +9405,7 @@ dependencies = [
 [[package]]
 name = "sl-splash"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "egui",
  "epaint_default_fonts",
@@ -9494,7 +9420,7 @@ dependencies = [
 [[package]]
 name = "sl-studio"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "anyhow",
  "appbus-rs",
@@ -9507,7 +9433,7 @@ dependencies = [
  "egui-file-dialog",
  "egui-wgpu",
  "glam",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "log",
  "media-rs",
  "png",
@@ -9542,7 +9468,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-browser"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9557,7 +9483,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "animation",
  "bytemuck",
@@ -9565,7 +9491,7 @@ dependencies = [
  "egui",
  "egui-file-dialog",
  "exr-core",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "image",
  "media-rs",
  "pt-denoise-oidn",
@@ -9586,7 +9512,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-doc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "animation",
  "appbus-rs",
@@ -9602,7 +9528,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-export"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "bytemuck",
@@ -9628,7 +9554,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-inspector"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9645,7 +9571,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-jobs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9661,7 +9587,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-materials"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9677,7 +9603,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-outliner"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9694,13 +9620,13 @@ dependencies = [
 [[package]]
 name = "sl-studio-render"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "bytemuck",
  "crashdump-rs",
  "egui",
  "glam",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "log",
  "media-rs",
  "png",
@@ -9718,7 +9644,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-scene"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "animation",
  "appbus-rs",
@@ -9739,7 +9665,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-settings"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9756,7 +9682,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-takes"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9771,7 +9697,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-timeline"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "curves",
@@ -9791,7 +9717,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "camera",
@@ -9808,7 +9734,7 @@ dependencies = [
 [[package]]
 name = "sl-timeline"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "egui",
  "exr-core",
@@ -9826,7 +9752,7 @@ dependencies = [
 [[package]]
 name = "sl-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -9835,7 +9761,7 @@ dependencies = [
  "egui-wgpu",
  "enumset",
  "glam",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "half",
  "log",
  "render-settings",
@@ -9852,7 +9778,7 @@ dependencies = [
 [[package]]
 name = "sl-window"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "appbus-rs",
  "crashdump-rs",
@@ -10047,9 +9973,8 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 [[package]]
 name = "standard-surface-bsdf"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#998cf4c37cc93797b2367ac1b8b17c5e4aab1f38"
+source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#8cf4fe70e04cd6508dd32a3612218bd92e6c3fa3"
 dependencies = [
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
  "libm",
 ]
 
@@ -11075,7 +11000,7 @@ dependencies = [
 [[package]]
 name = "usd-ar"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "log",
  "once_cell",
@@ -11089,7 +11014,7 @@ dependencies = [
 [[package]]
 name = "usd-arch"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "libc",
  "web-time",
@@ -11098,7 +11023,7 @@ dependencies = [
 [[package]]
 name = "usd-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "once_cell",
  "ordered-float",
@@ -11121,7 +11046,7 @@ dependencies = [
 [[package]]
 name = "usd-geom"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "log",
  "once_cell",
@@ -11137,7 +11062,7 @@ dependencies = [
 [[package]]
 name = "usd-gf"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "half",
  "num-traits",
@@ -11148,7 +11073,7 @@ dependencies = [
 [[package]]
 name = "usd-js"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "serde_json",
 ]
@@ -11156,7 +11081,7 @@ dependencies = [
 [[package]]
 name = "usd-kind"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "log",
  "usd-plug",
@@ -11166,7 +11091,7 @@ dependencies = [
 [[package]]
 name = "usd-pcp"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "bitflags 2.13.2",
  "log",
@@ -11184,7 +11109,7 @@ dependencies = [
 [[package]]
 name = "usd-plug"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "glob",
  "log",
@@ -11197,7 +11122,7 @@ dependencies = [
 [[package]]
 name = "usd-sdf"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "alembic-rs",
  "bitflags 2.13.2",
@@ -11229,7 +11154,7 @@ dependencies = [
 [[package]]
 name = "usd-tf"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "crashdump-rs",
  "glob",
@@ -11243,7 +11168,7 @@ dependencies = [
 [[package]]
 name = "usd-trace"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "once_cell",
  "parking_lot",
@@ -11256,7 +11181,7 @@ dependencies = [
 [[package]]
 name = "usd-ts"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "num-traits",
  "usd-gf",
@@ -11267,7 +11192,7 @@ dependencies = [
 [[package]]
 name = "usd-vt"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "usd-gf",
  "usd-tf",
@@ -11276,7 +11201,7 @@ dependencies = [
 [[package]]
 name = "usd-work"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#ff3171eaa85155da4d048207551f8661cda6c6a7"
+source = "git+ssh://git@github.com/ssoj13/usd-rs.git?branch=main#cd6d8df4dc3290cc6f06da8df2ee56b4f167f2e6"
 dependencies = [
  "crashdump-rs",
  "log",
@@ -11441,7 +11366,7 @@ source = "git+ssh://git@github.com/ssoj13/oiio-rs.git?branch=main#fb733909508d33
 dependencies = [
  "bytemuck",
  "crashdump-rs",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "pollster 1.0.2",
  "smallvec",
  "tempfile",
@@ -11556,7 +11481,7 @@ dependencies = [
  "bytemuck",
  "glam",
  "glob",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "half",
  "rayon",
  "regex",
@@ -11646,7 +11571,7 @@ dependencies = [
 [[package]]
 name = "video-io-egui"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#0075c458dbb5fc3e8d114e8aa07e281fce046774"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#c2dc8f2a16efb0ddc7483c7ac16811523bb859e9"
 dependencies = [
  "egui",
  "serde",
@@ -11679,9 +11604,9 @@ dependencies = [
  "animation",
  "anyhow",
  "crashdump-rs",
- "cuda-bindings 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-core 0.5.0 (git+https://github.com/NVIDIA/cuda-rust.git?branch=main)",
- "cuda-device 0.4.0 (git+ssh://git@github.com/ssoj13/cuda-rust_b.git?branch=main)",
+ "cuda-bindings",
+ "cuda-core",
+ "cuda-device",
  "cuda-host",
  "curves",
  "egui",
@@ -11689,7 +11614,7 @@ dependencies = [
  "fractal-core",
  "fractal-kernels",
  "glam",
- "gpu-info-rs 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)",
+ "gpu-info-rs 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
  "log",
  "ngx",
  "nv-wgpu",
