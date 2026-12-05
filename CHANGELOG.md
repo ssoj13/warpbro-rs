@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-05
+
+- **Official `NVIDIA/cuda-rust` v0.5.0 Migration & Full Git-Ref Sync (`8025589`, `7a6817a`)**:
+  - Migrated `cuda-device`, `cuda-host`, `cuda-core`, `cuda-bindings`, and `cargo-oxide` across `render-rs@8cf4fe7`, `fractal-rs@a74abbb`, and `warpbro-rs` from `ssoj13/cuda-rust_b` onto official `https://github.com/NVIDIA/cuda-rust.git` (`v0.5.0`, rev `03b79fa04f`, Rust `1.99.1`), removing `[patch."https://github.com/ssoj13/cuda-rust_b.git"]`.
+  - Preserved local-memory-free Cody-Waite `sin_cos` (avoiding libdevice's Payne-Hanek local-memory table) in SSOT `standard_surface_bsdf::sin_cos_device` (`render-rs@8cf4fe7`) for `pt-integrator` and `fractal-kernels`. Documented remaining fork deltas (`--cubins` AOT fatbin, OptiX Rust-device compiler patches, build-time `bindgen`) in `CUDA_OXIDE.md`.
+  - Synced all git dependencies (`egui-widgets-rs@4b57762d` with `SkinId::Obsidian`, zero-hover `stable_selectable`, `KeyboardCapture` SSOT, and `Print Studio` via `print-rs@aa17e46b`; `nv-rs@ab85cd98`; `appbus-rs@92dce946`; `cubecl_b@29372703`; `burn_b@7bfa3629`; `cubek_b@ab929298`; `usd-rs@cd6d8df4`) and bumped crates.io `gpu-info-rs` to `0.1.4`.
+  - Verified `cargo clippy --all-targets -- -D warnings` (0 warnings) and full `bootstrap.py b` release PTX build + CUDA/WGPU warmup (`RTX 3080 Ti` + `Vulkan`).
+
 ## 2026-11-30
 
 - **Git Dependency Sync & Docs Refresh (`Cargo.lock`, `README.md`, `AGENTS.md`)**:

@@ -1,6 +1,6 @@
 # CUDA-Oxide Migration: `ssoj13/cuda-rust_b` -> `NVIDIA/cuda-rust`
 
-> Status: Migrated on `2026-12-02` across `render-rs` (`8cf4fe7`), `fractal-rs` (`a74abbb`), and `warpbro-rs` onto official `https://github.com/NVIDIA/cuda-rust.git` (`v0.5.0`, rev `a7a56ffebbadaf6a590792c8dec5b591283a3501`, Rust `1.99.1`).
+> Status: Migrated on `2026-12-02` across `render-rs` (`8cf4fe7`), `fractal-rs` (`a74abbb`), and `warpbro-rs` onto official `https://github.com/NVIDIA/cuda-rust.git` (`v0.5.0`, synced `2026-12-05` to rev `03b79fa04f5cddc20ce5798e61949de764276b0b`, Rust `1.99.1`).
 > Previous fork reference: `ssoj13/cuda-rust_b` (`42cc04edaacd59e2e2a11008b9137c1807370cbb`, `FORK.md`).
 
 This note tracks what is already upstream, what we preserved locally, and the remaining fork deltas that still need to be resolved (either upstreamed to `NVIDIA/cuda-rust` or handled in our build/tooling).

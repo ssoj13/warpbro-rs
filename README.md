@@ -13,15 +13,18 @@ Documentation: [fractals and procedural shapes](docs/formulas.md), [render and q
 
 ## Recent Updates
 
-1. **Modular `sl-studio` (`preset-warpbro`), zero-copy GPU OCIO & unified `gpu-info-rs 0.1.3` (`2026-11-30`)**:
-   - Adopted `sl-studio` `features = ["preset-warpbro"]` (`egui-widgets-rs@0075c45`) with zero-copy GPU texture-to-texture OCIO (`GpuTextureColorPass`), live per-frame `Profiler` sparklines, `pt-nv-interop` unified `wgpu::Queue::submit` barriers (`render-rs@998cf4c`, `nv-rs@6bb9bf7`), and crates.io `gpu-info-rs = "0.1.3"`.
-2. **Moved host rendering to the official NVIDIA stack (`cuda-rust` + `nv-rs`) and sped up display**:
+1. **Official `NVIDIA/cuda-rust` v0.5.0 migration & full git-ref sync (`2026-12-05`)**:
+   - Migrated host + device CUDA crates (`cuda-core`, `cuda-bindings`, `cuda-device`, `cuda-host`) and `cargo-oxide` across `render-rs@8cf4fe7`, `fractal-rs@a74abbb`, and `warpbro-rs` onto official `https://github.com/NVIDIA/cuda-rust.git` (`v0.5.0`, `03b79fa04f`, Rust `1.99.1`), preserving local-memory-free Cody-Waite `sin_cos` in SSOT `standard_surface_bsdf::sin_cos_device`. Remaining fork deltas tracked in [CUDA_OXIDE.md](CUDA_OXIDE.md).
+   - Synced all git refs (`egui-widgets-rs@4b57762d` with `SkinId::Obsidian`, zero-jitter `stable_selectable`, `KeyboardCapture` SSOT, and `Print Studio`; `nv-rs@ab85cd98`; `appbus-rs@92dce946`; `cubecl_b@29372703`) and bumped `gpu-info-rs` to `0.1.4`.
+2. **Modular `sl-studio` (`preset-warpbro`), zero-copy GPU OCIO & unified `gpu-info-rs` (`2026-11-30`)**:
+   - Adopted `sl-studio` `features = ["preset-warpbro"]` with zero-copy GPU texture-to-texture OCIO (`GpuTextureColorPass`), live per-frame `Profiler` sparklines, `pt-nv-interop` unified `wgpu::Queue::submit` barriers, and crates.io `gpu-info-rs`.
+3. **Moved host rendering to the official NVIDIA stack (`cuda-rust` + `nv-rs`) and sped up display**:
    - Removed the blocking GPU wait after every step — batches now pipeline through a 2-slot ring buffer, and lightweight flags are read back asynchronously.
    - Added **zero-copy presentation** via `pt-nv-interop` / `nv-wgpu`: CUDA runs tonemapping itself and hands the texture straight to `wgpu`/`egui`, with no pixel round-trips through system RAM.
-2. **Added a second denoiser on CUDA — OptiX**:
+4. **Added a second denoiser on CUDA — OptiX**:
    - You can now pick `Auto` / `OIDN` / `OptiX` in settings.
    - `OptiX` runs entirely in GPU VRAM without copying buffers back to the CPU.
-3. **Fixed camera navigation, marking menu, and the A/B handle** (in `egui-widgets-rs`):
+5. **Fixed camera navigation, marking menu, and the A/B handle** (in `egui-widgets-rs`):
    - **Mouse**: left button orbits properly, middle button pans, right button dollies instead of spinning wildly in `Fly` mode (`Alt + clicks` work too).
    - **Radial marking menu**: no longer pops up on every right-click — bound to **`Q + right-click`**.
    - **Sensitivity settings**: fixed the dead wiring — previously `Orbit/Zoom Sensitivity`, `Turntable`, and `Invert Zoom` were written to config but never read by the camera (which is why setting `0.1` changed nothing).
@@ -167,16 +170,13 @@ External dependencies provide tracing kernels, BSDF evaluation, and camera contr
     `cuda-drivers` or `nvidia-driver-*` inside WSL.
 - CUDA Toolkit 13.x, LLVM/`llc` 21 or newer, and clang (for bindgen).
 - Rust **1.99.1** (pinned in `rust-toolchain.toml`, the toolchain cuda-oxide pins for device code), with compiler-internal APIs enabled through `.cargo/config.toml` (see `rust-toolchain.toml`).
-- CUDA crates and the backend come from [our Windows fork](https://github.com/ssoj13/cuda-rust_b),
-  pinned to `42cc04edaacd59e2e2a11008b9137c1807370cbb` (NVIDIA cuda-rust main plus our patch layer) with every
-  `#[inline]` intent (`noinline` included) carried to LLVM; its cargo-oxide pins release
-  codegen in the Cargo profile, so `cargo oxide test -- --release` and `cargo oxide build`
-  share every compiled crate. Cargo fetches the
-  checkout automatically; GitHub SSH access is required.
-- `cargo-oxide` must come from the same fork and revision:
+- CUDA crates and the backend come from official [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust)
+  (`v0.5.0`), pinned in `bootstrap.py` to `03b79fa04f5cddc20ce5798e61949de764276b0b` (see [CUDA_OXIDE.md](CUDA_OXIDE.md)
+  for remaining fork deltas). Cargo fetches the checkout automatically.
+- `cargo-oxide` must come from the same repository and revision:
 
   ```sh
-  cargo +1.99.1 install --force --locked --git ssh://git@github.com/ssoj13/cuda-rust_b.git --rev 42cc04edaacd59e2e2a11008b9137c1807370cbb cargo-oxide
+  cargo +1.99.1 install --force --locked --git https://github.com/NVIDIA/cuda-rust.git --rev 03b79fa04f5cddc20ce5798e61949de764276b0b cargo-oxide
   cargo oxide doctor
   ```
 
