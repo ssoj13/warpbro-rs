@@ -586,10 +586,14 @@ pub fn init_warpbro() {
     });
 }
 
-/// Load the embedded CUDA module on device 0, which makes the driver JIT-compile and cache
-/// the PTX, and return the device name.
-pub fn warmup_cuda() -> Result<String, String> {
-    CudaEngine::new().map(|cuda| cuda.name)
+/// Load the embedded CUDA modules on device 0, which makes the driver JIT-compile and cache
+/// the PTX, and return the device name. By default warms the world module plus the startup
+/// classic group (`fractal-kernels-g0`, covering Mandelbulb and the Quaternion Julia swatch);
+/// pass `all = true` (`--warmup --all`) to pre-warm every family group (`g0..g6`).
+pub fn warmup_cuda(all: bool) -> Result<String, String> {
+    let mut cuda = CudaEngine::new()?;
+    cuda.module.warmup_slots(all)?;
+    Ok(cuda.name)
 }
 
 /// Construct a [`Gpu`] configured with [`WarpBroComputeEngine`] (dual CUDA + 28-family WGPU).
@@ -798,6 +802,37 @@ impl FractalModule {
         Ok(this)
     }
 
+    fn warmup_slots(&mut self, all: bool) -> Result<(), String> {
+        let targets: Vec<usize> = if all {
+            (0..self.slots.len()).collect()
+        } else {
+            // Startup scene (Mandelbulb, f0) and material swatch (Quaternion Julia, f2) live in g0.
+            let mut ids = Vec::new();
+            for sym in ["adapt", "world_fast_f0"] {
+                if let Some(&idx) = self.entry_to_slot.get(sym)
+                    && !ids.contains(&idx)
+                {
+                    ids.push(idx);
+                }
+            }
+            ids
+        };
+        let total = targets.len();
+        for (n, idx) in targets.into_iter().enumerate() {
+            let name = self.slots[idx].bundle.name().to_owned();
+            let started = Instant::now();
+            self.ensure_slot_loaded(idx)
+                .map_err(|e| format!("warmup module '{name}': {e}"))?;
+            println!(
+                "  CUDA module [{}/{}] {name} ready ({:.2}s)",
+                n + 1,
+                total,
+                started.elapsed().as_secs_f64()
+            );
+        }
+        Ok(())
+    }
+
     fn ensure_slot_loaded(&mut self, slot_idx: usize) -> Result<&Arc<CudaModule>, RenderError> {
         if self.slots[slot_idx].loaded.is_none() {
             let slot = &self.slots[slot_idx];
@@ -807,10 +842,16 @@ impl FractalModule {
                 slot.bundle.name(),
                 slot.params_symbol
             );
+            let compile_timer = sl_studio::render_diagnostics::PipelineTimer::start(
+                &format!("CUDA {}", slot.bundle.name()),
+                None,
+            );
             let module = slot
                 .bundle
                 .load(&self.ctx)
                 .map_err(|e| device("load fractal-kernels module", e))?;
+            drop(compile_timer);
+            sl_studio::render_diagnostics::wake();
             let (params_dptr, params_size) = module
                 .get_global(&slot.params_symbol)
                 .map_err(|e| device(&slot.params_symbol, e))?;

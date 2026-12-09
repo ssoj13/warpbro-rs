@@ -247,9 +247,10 @@ fn main() -> anyhow::Result<()> {
         // A machine without CUDA (another vendor's GPU) still warms WGPU, so a missing CUDA
         // is reported, not fatal; it is never reported as ready.
         Some("--warmup") => {
-            check_args(&args, 0, &[])?;
+            check_args(&args, 0, &["--all"])?;
+            let all = args.iter().any(|a| a == "--all");
             let started = std::time::Instant::now();
-            match engine::warmup_cuda() {
+            match engine::warmup_cuda(all) {
                 Ok(name) => println!("CUDA ready: {name} ({:?})", started.elapsed()),
                 Err(error) => println!("CUDA unavailable, not warmed: {error}"),
             }
