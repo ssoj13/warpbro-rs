@@ -28,7 +28,7 @@ pt-nv-interop = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "m
 optix = { git = "ssh://git@github.com/ssoj13/nv-rs.git", branch = "main" }
 nv-wgpu = { git = "ssh://git@github.com/ssoj13/nv-rs.git", branch = "main" }
 ngx = { git = "ssh://git@github.com/ssoj13/nv-rs.git", branch = "main" }
-gpu-info = { package = "gpu-info-rs", version = "0.1.4", default-features = false, features = ["wgpu"] }
+gpu-info = { package = "gpu-info-rs", version = "0.1.5", default-features = false, features = ["wgpu"] }
 wgpu = "30"
 curves = { git = "ssh://git@github.com/ssoj13/curves-rs.git", branch = "main", features = ["serde"] }
 egui = "0.36"

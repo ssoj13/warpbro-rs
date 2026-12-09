@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08
+
+- **Full Git-Ref Sync & `gpu-info-rs 0.1.5` (`Cargo.toml`, `Cargo.lock`, `bootstrap.py`)**:
+  - Updated 15 git dependencies: `render-rs@b2f5e3e7` (33 commits, `/sysgo` plan1 P0/P1/P2 remediation & PT fixes), `usd-rs@81274399` (25 commits), `NVIDIA/cuda-rust@4f3dfdba45` (8 commits, `CUDA_OXIDE_REV` synced), `cubecl_b@7ddb8b07`, `burn_b@5a1555fb`, `cubek_b@2a730bcf`, `camera-rs@d875c8d0` (fly start ramp, touchpad scroll thrust, deflection steer radius), `nv-rs@459f3b63`, `egui-widgets-rs@6989fa01`, `gpu-info-rs@a8430a79`, `lcms-rs@fbe48747`, and `appbus-rs`/`bufpool-rs`/`fsio-rs`/`print-rs`.
+  - Bumped crates.io `gpu-info-rs` to `0.1.5` in `Cargo.toml` and verified `cargo clippy --all-targets -- -D warnings` (0 warnings).
+
 ## 2026-12-05
 
 - **Official `NVIDIA/cuda-rust` v0.5.0 Migration & Full Git-Ref Sync (`8025589`, `7a6817a`)**:

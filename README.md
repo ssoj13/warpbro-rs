@@ -171,12 +171,12 @@ External dependencies provide tracing kernels, BSDF evaluation, and camera contr
 - CUDA Toolkit 13.x, LLVM/`llc` 21 or newer, and clang (for bindgen).
 - Rust **1.99.1** (pinned in `rust-toolchain.toml`, the toolchain cuda-oxide pins for device code), with compiler-internal APIs enabled through `.cargo/config.toml` (see `rust-toolchain.toml`).
 - CUDA crates and the backend come from official [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust)
-  (`v0.5.0`), pinned in `bootstrap.py` to `03b79fa04f5cddc20ce5798e61949de764276b0b` (see [CUDA_OXIDE.md](CUDA_OXIDE.md)
+  (`v0.5.0`), pinned in `bootstrap.py` to `4f3dfdba4514887e426c9bf89567133adbf9452c` (see [CUDA_OXIDE.md](CUDA_OXIDE.md)
   for remaining fork deltas). Cargo fetches the checkout automatically.
 - `cargo-oxide` must come from the same repository and revision:
 
   ```sh
-  cargo +1.99.1 install --force --locked --git https://github.com/NVIDIA/cuda-rust.git --rev 03b79fa04f5cddc20ce5798e61949de764276b0b cargo-oxide
+  cargo +1.99.1 install --force --locked --git https://github.com/NVIDIA/cuda-rust.git --rev 4f3dfdba4514887e426c9bf89567133adbf9452c cargo-oxide
   cargo oxide doctor
   ```
 

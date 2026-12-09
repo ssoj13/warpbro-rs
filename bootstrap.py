@@ -67,7 +67,7 @@ RELEASE_BIN = ROOT_DIR / "target" / "release" / BIN_NAME
 INSTALL_DIR = Path.home() / ".local" / "bin"
 
 CUDA_OXIDE_GIT = "https://github.com/NVIDIA/cuda-rust.git"
-CUDA_OXIDE_REV = "03b79fa04f5cddc20ce5798e61949de764276b0b"
+CUDA_OXIDE_REV = "4f3dfdba4514887e426c9bf89567133adbf9452c"
 RUST_COMPONENTS = ["rust-src", "rustc-dev", "rust-analyzer", "clippy", "rustfmt", "llvm-tools"]
 # Release builds (`--cubins`) also embed cubins for these GPUs (RTX 20/30/40/50), assembled
 # from the sm_75 PTX by cuda-oxide into one fat binary ahead of that PTX: those GPUs skip the

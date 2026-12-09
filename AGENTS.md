@@ -2,9 +2,9 @@
 
 > Instructions to myself: keep this file current. Record here every significant fact about the
 > crate (what it is, how it works, where things live, traps, open TODOs). Update it in place,
-> compress outdated parts into a short changelog, delete what no longer applies. Synced `2026-12-05`
-> against `sl-studio` `preset-warpbro` (`egui-widgets-rs@4b57762d`), `NVIDIA/cuda-rust` v0.5.0 (`03b79fa04f`),
-> `render-rs@8cf4fe7`, `fractal-rs@a74abbb`, `nv-rs@ab85cd98`, and crates.io `gpu-info-rs 0.1.4`;
+> compress outdated parts into a short changelog, delete what no longer applies. Synced `2026-12-08`
+> against `sl-studio` `preset-warpbro` (`egui-widgets-rs@6989fa01`), `NVIDIA/cuda-rust` v0.5.0 (`4f3dfdba45`),
+> `render-rs@b2f5e3e7`, `fractal-rs@a74abbb`, `nv-rs@459f3b63`, `camera-rs@d875c8d0`, and crates.io `gpu-info-rs 0.1.5`;
 > re-check line anchors with grep before trusting a number.
 > Backlog & active roadmap: [PLAN.md](PLAN.md). CUDA-oxide migration notes: [CUDA_OXIDE.md](CUDA_OXIDE.md).
 > Mermaid versions of the diagrams: [DIAGRAMS.md](DIAGRAMS.md).
@@ -209,7 +209,7 @@ IoService thread: settings / scenes / bookmarks (tmp + rename), frame and window
   the diagnostics wake mutex.
 - A pending shader ticket must not consume the render worker with an inline driver compile; failures
   remain terminal for that ticket. The compiler is separate from the sole owner of render targets.
-- Pipeline-cache persistence is driver-specific. `gpu-info` is unified on crates.io `gpu-info-rs = "0.1.4"`
+- Pipeline-cache persistence is driver-specific. `gpu-info` is unified on crates.io `gpu-info-rs = "0.1.5"`
   (no `[patch.crates-io]` git override), retaining the cache-persistence guard fix and providing
   `gpu_info::create_compute_pipeline` / `create_render_pipeline` used across `sl-studio-render` and
   `examples/pipeline_cache_probe.rs`.
@@ -261,6 +261,7 @@ IoService thread: settings / scenes / bookmarks (tmp + rename), frame and window
 
 ## Changelog
 
+- **2026-12-08**: Synced 15 updated git refs (`render-rs@b2f5e3e7`, `usd-rs@81274399`, `NVIDIA/cuda-rust@4f3dfdba45`, `cubecl_b@7ddb8b07`, `burn_b@5a1555fb`, `cubek_b@2a730bcf`, `camera-rs@d875c8d0`, `nv-rs@459f3b63`, `egui-widgets-rs@6989fa01`, `gpu-info-rs@a8430a79`, `lcms-rs@fbe48747`, `appbus-rs`/`bufpool-rs`/`fsio-rs`/`print-rs`), bumped crates.io `gpu-info-rs` to `0.1.5` and `CUDA_OXIDE_REV` in `bootstrap.py`, verified `cargo clippy --all-targets -- -D warnings`.
 - **2026-12-05**: Bumped all git refs (`egui-widgets-rs@4b57762d`, `NVIDIA/cuda-rust@03b79fa04f`, `nv-rs@ab85cd98`, `appbus-rs@92dce946`, `cubecl_b@29372703`, `print-rs@aa17e46b`), synced `CUDA_OXIDE_REV`, rebuilt/installed `WarpBro.exe` (CUDA RTX 3080 Ti + WGPU Vulkan warmed), and refreshed docs.
 - **2026-12-03**: Migrated `render-rs` (`8cf4fe7`), `fractal-rs` (`a74abbb`), and `warpbro-rs` (`8025589`) off `ssoj13/cuda-rust_b` onto official `NVIDIA/cuda-rust` v0.5.0 (moving Cody-Waite `sin_cos` into SSOT `standard_surface_bsdf::sin_cos_device`, bumping `gpu-info-rs` to `0.1.4`, and tracking remaining fork deltas in [CUDA_OXIDE.md](CUDA_OXIDE.md)).
 - **2026-11-30**: Adopted explicit `sl-studio` `features = ["preset-warpbro"]` (`d3e5910`, `egui-widgets-rs@f7929e3`) with zero-copy GPU OCIO (`GpuTextureColorPass`) and unified `gpu-info` onto crates.io `gpu-info-rs = "0.1.3"` (removed `[patch.crates-io]` `gpu-info-rs` override).
