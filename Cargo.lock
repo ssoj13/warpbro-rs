@@ -7010,7 +7010,7 @@ dependencies = [
 [[package]]
 name = "nvenc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6939871a993c42c224eb9fd206db16a86a44af05"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6c2c8e3228819e8294bb6f762e040748c43dc0db"
 dependencies = [
  "cuda-core",
  "cuda-core-ext",
@@ -7021,7 +7021,7 @@ dependencies = [
 [[package]]
 name = "nvenc-sys"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6939871a993c42c224eb9fd206db16a86a44af05"
+source = "git+ssh://git@github.com/ssoj13/nv-rs.git?branch=main#6c2c8e3228819e8294bb6f762e040748c43dc0db"
 dependencies = [
  "libloading 0.8.9",
  "nv-bindgen",
@@ -9309,7 +9309,7 @@ dependencies = [
 [[package]]
 name = "sl-app"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "box-rs",
@@ -9331,7 +9331,7 @@ dependencies = [
 [[package]]
 name = "sl-chrome"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "egui",
  "indexmap",
@@ -9345,7 +9345,7 @@ dependencies = [
 [[package]]
 name = "sl-config"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "egui",
  "serde",
@@ -9355,7 +9355,7 @@ dependencies = [
 [[package]]
 name = "sl-controls"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "curves",
  "egui",
@@ -9366,7 +9366,7 @@ dependencies = [
 [[package]]
 name = "sl-dataview"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "egui",
  "serde",
@@ -9376,7 +9376,7 @@ dependencies = [
 [[package]]
 name = "sl-dev"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "crashdump-rs",
@@ -9394,7 +9394,7 @@ dependencies = [
 [[package]]
 name = "sl-panels"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "box-rs",
  "egui",
@@ -9410,7 +9410,7 @@ dependencies = [
 [[package]]
 name = "sl-splash"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "egui",
  "epaint_default_fonts",
@@ -9425,7 +9425,7 @@ dependencies = [
 [[package]]
 name = "sl-studio"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "anyhow",
  "appbus-rs",
@@ -9454,8 +9454,12 @@ dependencies = [
  "sl-studio-doc",
  "sl-studio-export",
  "sl-studio-inspector",
+ "sl-studio-jobs",
  "sl-studio-materials",
+ "sl-studio-node-editor",
  "sl-studio-outliner",
+ "sl-studio-profiler",
+ "sl-studio-project",
  "sl-studio-render",
  "sl-studio-scene",
  "sl-studio-settings",
@@ -9473,7 +9477,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-browser"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9488,7 +9492,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "animation",
  "bytemuck",
@@ -9517,7 +9521,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-doc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "animation",
  "appbus-rs",
@@ -9533,7 +9537,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-export"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "bytemuck",
@@ -9559,7 +9563,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-inspector"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9569,6 +9573,7 @@ dependencies = [
  "sl-app",
  "sl-chrome",
  "sl-config",
+ "sl-controls",
  "sl-panels",
  "sl-studio-doc",
 ]
@@ -9576,7 +9581,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-jobs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9592,7 +9597,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-materials"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9606,9 +9611,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "sl-studio-node-editor"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
+dependencies = [
+ "appbus-rs",
+ "egui",
+ "log",
+ "serde",
+ "serde_json",
+ "sl-app",
+ "sl-chrome",
+ "sl-config",
+ "sl-studio-doc",
+]
+
+[[package]]
 name = "sl-studio-outliner"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9623,9 +9644,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "sl-studio-profiler"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
+dependencies = [
+ "appbus-rs",
+ "egui",
+ "serde_json",
+ "sl-app",
+ "sl-chrome",
+ "sl-config",
+]
+
+[[package]]
+name = "sl-studio-project"
+version = "0.1.0"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
+dependencies = [
+ "appbus-rs",
+ "egui",
+ "log",
+ "serde",
+ "serde_json",
+ "sl-app",
+ "sl-chrome",
+ "sl-config",
+ "sl-studio-doc",
+]
+
+[[package]]
 name = "sl-studio-render"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "bytemuck",
  "crashdump-rs",
@@ -9649,7 +9699,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-scene"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "animation",
  "appbus-rs",
@@ -9670,7 +9720,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-settings"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9687,7 +9737,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-takes"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9702,7 +9752,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-timeline"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "curves",
@@ -9722,7 +9772,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "camera",
@@ -9739,7 +9789,7 @@ dependencies = [
 [[package]]
 name = "sl-timeline"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "egui",
  "exr-core",
@@ -9757,7 +9807,7 @@ dependencies = [
 [[package]]
 name = "sl-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -9783,7 +9833,7 @@ dependencies = [
 [[package]]
 name = "sl-window"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "appbus-rs",
  "crashdump-rs",
@@ -11577,7 +11627,7 @@ dependencies = [
 [[package]]
 name = "video-io-egui"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#1c6e6c05c17985dc226f221ce616610c6a52da9d"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#80e2152d0713e0e05707018983c0c17257189b29"
 dependencies = [
  "egui",
  "serde",

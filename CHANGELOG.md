@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-12
+
+- **Compact UI Density SSOT, Obsidian Theme, Built-in Layout Switcher, Node-Type Attribute Presets & Viewport Tools (`src/main.rs`, `Cargo.lock`, `egui-widgets-rs`)**:
+  - Set `SkinId::Obsidian` (`default_skin: Some(sl_config::theme::SkinId::Obsidian)`) as WarpBro's first-launch default theme, while honoring any persisted user skin choice in `~/.warpbro/settings.json`.
+  - Unified compact UI metrics (`UiDensity::COMPACT` + `AttrMetrics`: `19 pt` Outliner rows, `22 pt` Timeline rows with `19 pt` bars, `22 pt` dock tabs, `3 pt` `SlimSlider` rail with solid `4×11 pt` bar handle and `≥ 8 pt` grab radius, compact `280 / 250 / 185 / 370` 3-column default dock layout, and icon-only `egui-phosphor` bottom viewport shelf) with 19 live sliders in `Settings -> Display -> UI Density` synchronized over `appbus`.
+  - Enabled the built-in top-bar **Layout Switcher** (`Studio`, `Animation`, `Lookdev`, `Viewport` presets + `Save` / `Save As` / `Reset` / `Delete` / `Rename` user layouts in `~/.warpbro/layouts.json`) and isolated `SlApp` persistence directly under `~/.warpbro`.
+  - Enabled **per-node-type Attribute Presets** (`sl_controls::preset::PresetStore`) in `Attribute Editor` (`"Fractal"`, `"Material"`, `"Camera"`, `"DirectionalLight"`, `"Environment"`, `"RenderSettings"`, `"ViewportSettings"`, `"OutputSettings"`), recalling presets in one atomic undoable `WorldCommand::Batch` (applying `/formula` / `/model` discriminators before leaf attributes) and persisting under `~/.warpbro/settings.json`.
+  - Mounted `2D Node Editor`, `Project`, `Jobs`, `Profiler`, and `Logs` panels in `preset-warpbro` (closed by default in the 3-column `Studio` layout; openable via `Window` menu or `Lookdev` layout), and wired interactive **A/B Split-Wipe Compare** (`SplitWipeOverlay` with GPU reference pinning), zero-copy WGPU **Video Scopes** (`Histogram`, `RGB Parade`, `Waveform`, `Vectorscope`, `False Color`), **Film Gate**, **Composition Guides**, **Corner HUD**, and `[⊞]` <-> `/viewport/extras` 3D grid sync in the path-traced viewport.
+
 ## 2026-12-08
 
 - **Full Git-Ref Sync & `gpu-info-rs 0.1.5` (`Cargo.toml`, `Cargo.lock`, `bootstrap.py`)**:

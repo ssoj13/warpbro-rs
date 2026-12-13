@@ -4,10 +4,17 @@
 
 The Outliner, Materials gallery, Timeline, and Attribute Editor share UUID-based node selection. Fractals, cameras, lights, environments, groups, and materials belong to the same World document. Material edits use the same Attribute Editor as other node types.
 
-By default, the dock workspace is arranged into three columns:
-- **Left (`320 px`)**: **Outliner**, **Materials**, and **Gallery** (tabbed) on top and **Takes** (`340 px`) below.
-- **Center**: **Viewport** on top and **Timeline** (`220 px`) below. The viewport toolbar sits along the bottom edge with fixed-width controls (`Active Node` badge, `Tools`, `Render / Colour` settings, and `CamClip: 1..5` pinned on the right) so controls never shift during interaction.
-- **Right (`390 px`)**: full-height tabbed **Attribute Editor** and **Settings** (`Display`, `Color`, `Controls`, `Fonts`, `Animation`, `Render & Viewport`). Both panels use color-coded collapsible sections (`CollapsingSection`) and compact `SlimSlider` controls with shared enable/disable rules.
+By default, WarpBro opens in the **Obsidian** dark studio theme with compact `UiDensity::COMPACT` spacing (`19 pt` Outliner rows, `22 pt` Timeline lanes, `22 pt` dock tabs, `3 pt` `SlimSlider` rails with solid `4×11 pt` bar handles) arranged into three columns:
+- **Left (`280 px`)**: **Outliner**, **Materials**, and **Gallery** (tabbed) on top and **Takes** (`250 px`) below.
+- **Center**: **Viewport** on top and **Timeline** (`185 px`) below. The icon-only `egui-phosphor` viewport shelf sits along the bottom edge (`A/B Split-Wipe Compare`, `3D Grid`, `Video Scopes`, `Q/W/E/R` tools, `Free Flight`, `Visibility / Film Gate / Guides / Corner HUD` popover, `Exposure EV`, `Render Profile`, `Pause`, `Save Bookmark`, `Colour Management`, and right-pinned `1..5` camera slots).
+- **Right (`370 px`)**: full-height tabbed **Attribute Editor** and **Settings** (`Display` — including 19 live `UI Density` sliders for global widget geometry — plus `Color`, `Controls`, `Fonts`, `Animation`, and `Render & Viewport`).
+
+Additional mounted studio panels (**2D Node Editor**, **Project**, **Jobs**, **Profiler**, and **Logs**) stay closed by default to keep the workspace clean and can be opened anytime from the **Window** menu or by switching workspace layouts.
+
+### Built-in Layout Switcher & Per-Node-Type Attribute Presets
+
+- **Top-Bar Layout Switcher**: Switch between built-in workspace presets (**Studio**, **Animation**, **Lookdev**, **Viewport**) via the centered icon strip or top-right layout combo, and **Save / Save As / Reset / Rename / Delete** custom named dock layouts persisted in `~/.warpbro/layouts.json` (also accessible via the Command Palette `Ctrl+Shift+P`).
+- **Attribute Editor Node-Type Presets**: Every inspected node header (and inline **Assigned Material** section) includes a compact preset bar (`[preset name][▼][+][-]`) scoped to that `NodeKind` (`Fractal`, `Material`, `Camera`, `DirectionalLight`, `Environment`, `RenderSettings`, `ViewportSettings`, `OutputSettings`). Typing a name and pressing `+` or `Enter` saves all editable attributes of that node (excluding scene-specific UUID bindings and visibility/lock flags) to `~/.warpbro/settings.json`; picking a preset recalls it onto the selected node(s) of that type in a single atomic Undo step (`Ctrl+Z`), switching `/formula` or `/model` before applying formula/model-specific parameters.
 
 Translate, Rotate, and Scale edit the node's authored transform. Viewport navigation edits the active Camera node: when the camera has no keyframes and Auto Key is off, navigation updates its static pose; once the camera has keyframes on its spatial pose (`/transform/position`, `/transform/rotation_degrees`, `/camera/distance`) or Auto Key is enabled, navigating at another frame keys the new pose (including orbit distance) at that frame. Numeric dragging updates the preview during the gesture and creates one Undo transaction when the gesture completes.
 
