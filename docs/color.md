@@ -1,7 +1,7 @@
 # Colour in WarpBro
 
 How colour is represented, rendered and shown in WarpBro, and what the standards behind it mean.
-Code references point at the single place each step lives: the color, display, and export pipeline is provided by `sl-studio` (`color`, `ocio`, `window`, `export`, and `render_service` modules in `egui-widgets-rs/crates/soluwell/studio`).
+Code references point at the single place each step lives: the color, display, and export pipeline is provided by `sl-studio` (`color`, `ocio`, `window`, `export`, and `render_service` modules in `egui-widgets-rs/crates/sl/studio`).
 
 ## 1. Three independent properties of an RGB space
 
@@ -211,7 +211,7 @@ Rules this keeps:
   EXR's `whiteLuminance` is the nits of 1.0 in the same frame's HDR10 PNG (`hdr_scale(..).unit_nits`):
   100 for an HDR view's absolute light, the SDR white (monitor's on HDR, else BT.2408's 203) for
   relative light.
-- **Window screenshots** (handled by `sl-studio`'s `window` and `render_service` modules in `egui-widgets-rs/crates/soluwell/studio`) start from the composited egui-display canvas
+- **Window screenshots** (handled by `sl-studio`'s `window` and `render_service` modules in `egui-widgets-rs/crates/sl/studio`) start from the composited egui-display canvas
   (extended sRGB, 1.0 = SDR reference white), captured as scRGB at 80-nit white, which is exactly the
   canvas decoded to linear BT.709. Reference white = the monitor's SDR white on an HDR output, else
   BT.2408's 203 nits (`Monitor::sdr_white_nits`, shared with viewport snapshots). EXR: that linear light

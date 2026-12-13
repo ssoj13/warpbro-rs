@@ -136,9 +136,9 @@ Documentation: [fractals and procedural shapes](docs/formulas.md), [render and q
 
 ## Origin and Architecture
 
-WarpBro originated as a CUDA port of `ofx-fractal`, the fractal engine of the ofx-rs OpenFX plug-ins (WGPU/WGSL). It is built as a specialized fractal application on top of the shared `sl-studio` framework (`egui-widgets-rs/crates/soluwell/studio`).
+WarpBro originated as a CUDA port of `ofx-fractal`, the fractal engine of the ofx-rs OpenFX plug-ins (WGPU/WGSL). It is built as a specialized fractal application on top of the shared `sl-studio` framework (`egui-widgets-rs/crates/sl/studio`).
 
-The shared `sl-studio` framework knows nothing about fractals or fractal formulas. The studio shell, dock panels, Outliner, Timeline, Attribute Editor, Curve Editor, `WorldDocument` graph/undo, `RenderService`, OCIO display pipeline, OIDN denoiser, `ThumbnailCache`, `ExportController`, and loopback REST API all live in `egui-widgets-rs/crates/soluwell/studio`.
+The shared `sl-studio` framework knows nothing about fractals or fractal formulas. The studio shell, dock panels, Outliner, Timeline, Attribute Editor, Curve Editor, `WorldDocument` graph/undo, `RenderService`, OCIO display pipeline, OIDN denoiser, `ThumbnailCache`, `ExportController`, and loopback REST API all live in `egui-widgets-rs/crates/sl/studio`.
 
 `warpbro-rs/src/` contains only the 10 fractal domain files:
 - `main.rs`: CLI entry, `engine::init_warpbro()`, and `sl_studio::run_with`
@@ -567,7 +567,7 @@ The timings above predate this bridge, the World tracer and OIDN integration.
 The architecture cleanly separates the generic studio shell in `sl-studio` from the 10 domain-specific fractal files in `warpbro-rs/src/`:
 
 ```text
-egui-widgets-rs/crates/soluwell/studio:
+egui-widgets-rs/crates/sl/studio:
   Shared studio shell, dock panels, Outliner, Timeline, Attribute Editor, Curve Editor,
   Playa EventBus dispatch, WorldDocument graph/undo, RenderService, OCIO display pipeline,
   OIDN denoiser, PreparationCache, ThumbnailCache, ExportController, and loopback REST API.

@@ -3,7 +3,7 @@
 The authoritative working document: rules, state, open work, durable findings. Keep it current:
 drop done items (details go to CHANGELOG.md, history stays in git), add new requests, keep open work
 sorted by priority. Code, comments and documentation in English; chat in Russian. Reusable UI and
-studio infrastructure live in `sl-studio` (`egui-widgets-rs/crates/soluwell/studio`). Topic
+studio infrastructure live in `sl-studio` (`egui-widgets-rs/crates/sl/studio`). Topic
 docs live in `docs/`; this file tracks architecture, open work, and technical invariants.
 
 ---
@@ -38,7 +38,7 @@ docs live in `docs/`; this file tracks architecture, open work, and technical in
 ## Current Architecture & State (`5afff8a`)
 
 WarpBro is an egui desktop browser and animator for path-traced 3D fractals (28 DE families) built on
-top of the shared `sl-studio` widget (`egui-widgets-rs/crates/soluwell/studio`):
+top of the shared `sl-studio` widget (`egui-widgets-rs/crates/sl/studio`):
 
 - **Domain Separation**: `sl-studio` owns the dock panels (Outliner, Timeline, Attribute Editor,
   Curve Editor), Playa `EventBus` dispatch, loopback HTTP REST API, `WorldDocument` graph/undo,
@@ -150,7 +150,7 @@ top of the shared `sl-studio` widget (`egui-widgets-rs/crates/soluwell/studio`):
 0. **Done (2026-11-11, [plan1.md](plan1.md))**: the Fractal node no longer falls back silently.
    Custom branches are parsed once per scene build (`NodeTypeSpec::prepare`, `CustomBranches`),
    integer formula leaves stay whole, enum choices come from the enums, the WGPU backend is
-   soluwell's own engine, clip radii follow the parameters, and the renderer label is the
+   `sl-studio-render`'s `WgpuComputeEngine`, clip radii follow the parameters, and the renderer label is the
    frame's resolved backend and device (P1, B5: branch `fix/node-prepare-device`, waiting on the
    egui rename merge). Still open there: wave E (tests/tools/docs).
 9. **Complete `.ok()` sweep part 2 (`nodes() -> Result`)**:
@@ -213,7 +213,7 @@ top of the shared `sl-studio` widget (`egui-widgets-rs/crates/soluwell/studio`):
 | `src/parity_tests.rs` | Numerical and rendered parity suite between CUDA and WGPU across all 28 families |
 | `src/test_gpu.rs` | Device test harness and strict prefix validator (`cuda_` / `gpu_`) |
 
-### Shared Studio Infrastructure (`egui-widgets-rs/crates/soluwell/studio/`)
+### Shared Studio Infrastructure (`egui-widgets-rs/crates/sl/studio/`)
 
 | Subsystem | Role |
 |---|---|

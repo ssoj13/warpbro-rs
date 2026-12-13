@@ -13,7 +13,7 @@ flowchart TD
     anim_mods["curves / keys / time / anim / attrs (AttrValue, Attrs) / transform"]
   end
 
-  subgraph SoluwellStudioCrates["sl-studio workspace crates"]
+  subgraph SlStudioCrates["sl-studio workspace crates"]
     ss_core["sl-studio-core (time, attrs, node_spec, params)"]
     ss_scene["sl-studio-scene (WorldDocument, Scene, takes, presets)"]
     ss_render["sl-studio-render (Gpu, RenderService, WgpuEngine, OCIO, OIDN)"]
@@ -183,7 +183,7 @@ flowchart LR
 
 ## 6. Backend Resolution, Shader Hook, Fractal Validation & Clip (after plan1 waves A-D)
 
-Real codepaths in `src/engine.rs` / `src/fractal_node.rs` and soluwell `world.rs`
+Real codepaths in `src/engine.rs` / `src/fractal_node.rs` and `sl-studio` `world.rs`
 (egui-widgets-rs `13d6f8d`). See [plan1.md](plan1.md) for why each path is shaped this way.
 
 ```mermaid
@@ -197,7 +197,7 @@ flowchart TD
 
   step[execute_step scene] --> rb{resolve_backend}
   rb -->|Auto with CUDA, or explicit Cuda| cuk["CUDA kernels<br/>unknown family gives RenderError::Scene"]
-  rb -->|Auto without CUDA, or explicit Wgpu| wg["soluwell WgpuComputeEngine<br/>(delegated, one implementation)"]
+  rb -->|Auto without CUDA, or explicit Wgpu| wg["sl-studio-render's WgpuComputeEngine<br/>(delegated, one implementation)"]
   rb -->|explicit Cuda, no device| err[typed error, no downgrade]
 
   wg --> hook[warpbro_shader_hook family]

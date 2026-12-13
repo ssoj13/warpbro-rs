@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13
+
+- **Upstream Lockfile Sync & `sl-*` Documentation Alignment (`0b2f21e`, `Cargo.lock`)**:
+  - Synced `Cargo.lock` to `egui-widgets-rs@ca2de74` (unified `UiDensity`/`AttrMetrics` SSOT, built-in top-bar `LayoutManager`, per-node-type inspector presets, `ViewportFeatures`), `NVIDIA/cuda-rust@6450374d9b`, and `nv-rs@008783a7`.
+  - Updated live docs (`AGENTS.md`, `DIAGRAMS.md`, `PLAN.md`, `README.md`, `docs/color.md`) from `crates/soluwell/studio` / `soluwell` references to `egui-widgets-rs/crates/sl/studio` / `sl-studio` / `sl-studio-render`.
+
 ## 2026-12-12
 
 - **Compact UI Density SSOT, Obsidian Theme, Built-in Layout Switcher, Node-Type Attribute Presets & Viewport Tools (`src/main.rs`, `Cargo.lock`, `egui-widgets-rs`)**:

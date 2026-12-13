@@ -2,9 +2,9 @@
 
 > Instructions to myself: keep this file current. Record here every significant fact about the
 > crate (what it is, how it works, where things live, traps, open TODOs). Update it in place,
-> compress outdated parts into a short changelog, delete what no longer applies. Synced `2026-12-12`
-> against `sl-studio` `preset-warpbro` (`egui-widgets-rs@80e2152`), `NVIDIA/cuda-rust` v0.5.0 (`4f3dfdba45`),
-> `render-rs@b2f5e3e7`, `fractal-rs@a74abbb`, `nv-rs@459f3b63`, `camera-rs@d875c8d0`, and crates.io `gpu-info-rs 0.1.5`;
+> compress outdated parts into a short changelog, delete what no longer applies. Synced `2026-12-13`
+> against `sl-studio` `preset-warpbro` (`egui-widgets-rs@ca2de74`), `NVIDIA/cuda-rust` v0.5.0 (`6450374d9b`),
+> `render-rs@b2f5e3e7`, `fractal-rs@a74abbb`, `nv-rs@008783a7`, `camera-rs@d875c8d0`, and crates.io `gpu-info-rs 0.1.5`;
 > re-check line anchors with grep before trusting a number.
 > Backlog & active roadmap: [PLAN.md](PLAN.md). CUDA-oxide migration notes: [CUDA_OXIDE.md](CUDA_OXIDE.md).
 > Mermaid versions of the diagrams: [DIAGRAMS.md](DIAGRAMS.md).
@@ -53,7 +53,7 @@ All shared studio UI, dock panels, Outliner/Timeline/Attribute Editor/Curve Edit
 two-layer nervous system (`EventBus` + `StateSlot<T>`), loopback HTTP control, `WorldDocument`
 graph/undo, `RenderService`, `PreparationCache`, OCIO display pipeline, OIDN denoiser,
 `PreviewController`, `ThumbnailCache`, and `ExportController` live in
-`egui-widgets-rs/crates/soluwell/studio` (`sl-studio`, `sl-studio-core`,
+`egui-widgets-rs/crates/sl/studio` (`sl-studio`, `sl-studio-core`,
 `sl-studio-scene`, `sl-studio-render`), backed by `render-rs` (`pt-integrator`,
 `render-env`, `standard-surface-bsdf`) and `animation-rs` (`animation` crate: `time`, `anim`,
 `attrs`, `transform`, `keys`, `curves`). `warpbro-rs` keeps a clean direct dependency graph
@@ -236,7 +236,7 @@ IoService thread: settings / scenes / bookmarks (tmp + rename), frame and window
   (even `3.0`) fails `Formula::deserialize`.
 - Enum choices come from the enums' `ALL` arrays (`formulas::enum_choices!`): a new variant goes
   into `ALL`, never into a string table.
-- The WGPU backend is soluwell's `WgpuComputeEngine` (delegated); WarpBro adds only the shader
+- The WGPU backend is `sl-studio-render`'s `WgpuComputeEngine` (delegated); WarpBro adds only the shader
   hook. Unknown family codes are a miss in WGSL and CUDA alike.
 - `--warmup` loads CUDA directly (`engine::warmup_cuda`) and reports it unavailable instead of
   falling back; unknown `--options` are errors, not the GUI.
@@ -261,6 +261,7 @@ IoService thread: settings / scenes / bookmarks (tmp + rename), frame and window
 
 ## Changelog
 
+- **2026-12-13 (`0b2f21e`)**: Synced `Cargo.lock` to `egui-widgets-rs@ca2de74` (unified `UiDensity`/`AttrMetrics` SSOT, built-in top-bar `LayoutManager`, per-node-type inspector presets, `ViewportFeatures`), `NVIDIA/cuda-rust@6450374d9b`, and `nv-rs@008783a7`, and updated studio crate/path documentation (`sl-studio`, `sl-studio-render`).
 - **2026-12-12**: Synced `sl-studio` `preset-warpbro` (`egui-widgets-rs@80e2152`) and defaulted WarpBro to the `SkinId::Obsidian` dark-chrome theme (`src/main.rs`): unified `UiDensity` (`UiDensity::COMPACT`) + `AttrMetrics` SSOT with 19 live `appbus` settings sliders (`Settings -> Workspace`), solid `4x11 pt` `SlimSlider` handle, built-in top-bar `LayoutManager` layout switcher (`Studio` preset + user-saved layouts isolated in `~/.warpbro`), per-node-type Attribute Editor `PresetStore` (`+ / -`, 2-click armed overwrite, atomic `WorldCommand::Batch` undo), 16-panel `preset-warpbro` (`NodeEditor`, `Project`, `Jobs`, `Profiler`, `LogBuffer` via `Window`), and icon-only Phosphor viewport shelf with A/B `SplitWipeOverlay` reference pinning, 5 GPU video `scopes`, `Film Gate`, `Guides`, and `Corner HUD`.
 - **2026-12-08**: Synced 15 updated git refs (`render-rs@b2f5e3e7`, `usd-rs@81274399`, `NVIDIA/cuda-rust@4f3dfdba45`, `cubecl_b@7ddb8b07`, `burn_b@5a1555fb`, `cubek_b@2a730bcf`, `camera-rs@d875c8d0`, `nv-rs@459f3b63`, `egui-widgets-rs@6989fa01`, `gpu-info-rs@a8430a79`, `lcms-rs@fbe48747`, `appbus-rs`/`bufpool-rs`/`fsio-rs`/`print-rs`), bumped crates.io `gpu-info-rs` to `0.1.5` and `CUDA_OXIDE_REV` in `bootstrap.py`, verified `cargo clippy --all-targets -- -D warnings`.
 - **2026-12-05**: Bumped all git refs (`egui-widgets-rs@4b57762d`, `NVIDIA/cuda-rust@03b79fa04f`, `nv-rs@ab85cd98`, `appbus-rs@92dce946`, `cubecl_b@29372703`, `print-rs@aa17e46b`), synced `CUDA_OXIDE_REV`, rebuilt/installed `WarpBro.exe` (CUDA RTX 3080 Ti + WGPU Vulkan warmed), and refreshed docs.
