@@ -26,7 +26,7 @@ Commands:
     g(allery)     Render every preset:  g [DIR [W H SPP]]   (default gallery 1920 1080 256)
     bench         Time every preset:    bench [W H SPP]     (default 960 540 32)
     docs          Rebuild the README images in docs/ (needs uv for Pillow)
-    i(nstall)     Copy the release binary to ~/.local/bin/WarpBro
+    i(nstall)     Copy the release binary to ~/.cargo/bin/WarpBro
     c(heck)       cargo fmt --check + cargo clippy
     k(ernels)     Import verified native assembly receipts; --assemble explicitly invokes ptxas
     ci            Hosted CI without a GPU: toolchain, check, tests (--skip cuda_ gpu_), build, dist/*.zip
@@ -64,7 +64,7 @@ IS_WSL = "microsoft" in platform.release().lower()
 
 BIN_NAME = "WarpBro.exe" if IS_WINDOWS else "WarpBro"
 RELEASE_BIN = ROOT_DIR / "target" / "release" / BIN_NAME
-INSTALL_DIR = Path.home() / ".local" / "bin"
+INSTALL_DIR = Path(os.environ.get("CARGO_HOME") or (Path.home() / ".cargo")) / "bin"
 
 CUDA_OXIDE_GIT = "https://github.com/NVIDIA/cuda-rust.git"
 CUDA_OXIDE_REV = "4f3dfdba4514887e426c9bf89567133adbf9452c"
@@ -425,8 +425,7 @@ def stage_ngx_dlls(dest_dir: Path) -> None:
     for src in candidates:
         if src.is_file():
             if src.resolve() != dest.resolve():
-                dest_dir.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, dest)
+                copy_replacing_locked(src, dest)
                 step(f"Staged {dll_name} -> {dest_dir}")
             return
 
@@ -513,6 +512,25 @@ for f in glob.glob(f"{docs}/ui-*.png"):
     return code
 
 
+def copy_replacing_locked(source: Path, target: Path) -> None:
+    """Copy `source` onto `target`, renaming aside a running Windows `.exe`/`.dll` if locked."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        shutil.copy2(source, target)
+    except PermissionError:
+        retired = target.with_suffix(target.suffix + ".old")
+        try:
+            retired.unlink(missing_ok=True)
+        except PermissionError:
+            retired = target.with_suffix(f"{target.suffix}.{os.getpid()}.old")
+        target.rename(retired)
+        shutil.copy2(source, target)
+        try:
+            retired.unlink(missing_ok=True)
+        except PermissionError:
+            pass
+
+
 def run_install(args: argparse.Namespace) -> int:
     header("INSTALL")
     if not RELEASE_BIN.is_file() or args.force_install:
@@ -521,12 +539,17 @@ def run_install(args: argparse.Namespace) -> int:
             return code
     else:
         step(f"Using existing binary: {RELEASE_BIN} (-f to rebuild)")
-    INSTALL_DIR.mkdir(parents=True, exist_ok=True)
     dest = INSTALL_DIR / BIN_NAME
-    shutil.copy2(RELEASE_BIN, dest)
+    copy_replacing_locked(RELEASE_BIN, dest)
     stage_ngx_dlls(INSTALL_DIR)
     ok(f"Installed {dest}")
-    if str(INSTALL_DIR) not in os.environ.get("PATH", "").split(os.pathsep):
+    norm_install = os.path.normcase(os.path.normpath(str(INSTALL_DIR)))
+    path_entries = {
+        os.path.normcase(os.path.normpath(os.path.expandvars(p)))
+        for p in os.environ.get("PATH", "").split(os.pathsep)
+        if p.strip()
+    }
+    if norm_install not in path_entries:
         warn(f"{INSTALL_DIR} is not on PATH")
     print()
     return 0
@@ -1086,7 +1109,7 @@ COMMANDS
   g       render every preset:  g [DIR [W H SPP]]    (gallery 1920 1080 256)
   bench   time every preset:    bench [W H SPP]      (960 540 32)
   docs    regenerate docs/ (README images, bench table)
-  i       install to ~/.local/bin (copies the release binary; -f rebuilds)
+  i       install to ~/.cargo/bin (copies the release binary; -f rebuilds)
   c       cargo fmt --check + cargo clippy --all-targets -D warnings
   k       import verified production entry/helper resources:  k [ARCH...]
             --build   rebuild the PTX first     --lines   map local accesses (requires --assemble)
