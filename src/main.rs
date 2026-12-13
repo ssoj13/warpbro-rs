@@ -314,6 +314,7 @@ fn main() -> anyhow::Result<()> {
                 gpu_init_label: "Initializing GPU (CUDA / WGPU)…".into(),
                 modules: vec![Arc::new(engine::WarpBroFractalModule)],
                 profile: sl_studio::core::profile_dir_for("warpbro"),
+                default_skin: Some(sl_config::theme::SkinId::Obsidian),
                 ..Default::default()
             })
         }
