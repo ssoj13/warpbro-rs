@@ -6,8 +6,8 @@ use serde_json::{Value, json};
 use sl_studio::palette::PaletteScheme;
 use sl_studio::scene::{Coloring, Facing, MaterialModel, Scene};
 use sl_studio::world::{
-    CAMERA_ORBIT_PHASE, CAMERA_ORBIT_SPEED, NodeId, SceneDocumentExt, WorldCommand, WorldDocument,
-    WorldEditor,
+    CAMERA_ORBIT_PHASE, CAMERA_ORBIT_SPEED, NodeId, SceneDocumentExt, SceneEditorExt, WorldCommand,
+    WorldDocument, WorldEditor,
 };
 
 use crate::fractal_node::{
@@ -137,7 +137,8 @@ pub fn scene(preset: Animated, name: &str) -> Result<Scene, String> {
             base.edit_fractal(|f| f.formula = Formula::Kifs(Kifs::preset(KifsKind::Octahedron)))?;
         }
     }
-    let mut editor = WorldEditor::new(WorldDocument::from_scene(&base, Some(FRACTAL_KIND)));
+    let mut editor =
+        WorldEditor::new_scene_editor(WorldDocument::from_scene(&base, Some(FRACTAL_KIND)));
     let object = editor.active().ok_or("Preset has no fractal")?;
     let camera = editor
         .document

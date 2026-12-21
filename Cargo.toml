@@ -38,9 +38,17 @@ log = "0.4"
 anyhow = "1"
 env_logger = "0.11"
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.151"
+serde_json = { version = "1.0.151", features = ["float_roundtrip"] }
 sha2 = "0.10.9"
 crashdump = { package = "crashdump-rs", git = "ssh://git@github.com/ssoj13/crashdump-rs.git", branch = "main" }
 
 [dev-dependencies]
 standard-surface-bsdf = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "main", features = ["cuda-math"] }
+
+# naga 30 with the `rayQueryGenerateIntersection` committed-t fix (gfx-rs/wgpu#10698): render-rs
+# pt-megakernel's hardware traversal relies on it and fails to compile without it (its
+# `naga::RAY_QUERY_GENERATE_COMMITTED_T` marker). Patch both crates from one source, so the graph
+# keeps a single naga and a single naga-types. Drop once a naga release carries the fix.
+[patch.crates-io]
+naga = { git = "ssh://git@github.com/ssoj13/naga_b.git", branch = "main" }
+naga-types = { git = "ssh://git@github.com/ssoj13/naga_b.git", branch = "main" }

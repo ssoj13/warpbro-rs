@@ -2048,7 +2048,9 @@ fn rotation_matrix4(degrees: [f32; 3]) -> [[f32; 4]; 4] {
 #[cfg(test)]
 mod tests {
     use sl_studio::render_prep::WorldUpload;
-    use sl_studio::world::{SceneDocumentExt, WorldCommand, WorldDocument, WorldEditor};
+    use sl_studio::world::{
+        SceneDocumentExt, SceneEditorExt, WorldCommand, WorldDocument, WorldEditor,
+    };
 
     use super::*;
 
@@ -2088,7 +2090,8 @@ mod tests {
         assert_eq!(bulb.trap_axis(), 1);
 
         let scene = Scene::preset_fractal(Formula::Mandelbulb(Bulb::PRESET));
-        let mut editor = WorldEditor::new(WorldDocument::from_scene(&scene, Some(FRACTAL_KIND)));
+        let mut editor =
+            WorldEditor::new_scene_editor(WorldDocument::from_scene(&scene, Some(FRACTAL_KIND)));
         let id = editor
             .document
             .nodes()
@@ -2296,7 +2299,8 @@ mod tests {
         scene.set_trap_axis(2);
         scene.set_trap_scale(2.5);
 
-        let mut editor = WorldEditor::new(WorldDocument::from_scene(&scene, Some(FRACTAL_KIND)));
+        let mut editor =
+            WorldEditor::new_scene_editor(WorldDocument::from_scene(&scene, Some(FRACTAL_KIND)));
         let fractal_id = editor
             .document
             .nodes()
@@ -2410,7 +2414,7 @@ mod tests {
                 .validate_attribute("/render/backend", &json!("InvalidBackend"))
                 .is_err()
         );
-        let mut editor = WorldEditor::new(WorldDocument::from_scene(
+        let mut editor = WorldEditor::new_scene_editor(WorldDocument::from_scene(
             &Scene::preset_fractal(Formula::Mandelbulb(Bulb::PRESET)),
             Some(FRACTAL_KIND),
         ));

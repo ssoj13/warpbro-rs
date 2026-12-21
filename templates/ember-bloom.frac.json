@@ -277,7 +277,9 @@
               "enabled": true,
               "interval": 128,
               "mode": "ColorAlbedoNormal",
-              "quality": "Balanced"
+              "quality": "Balanced",
+              "engine": "Auto",
+              "dlss": "Off"
             },
             "direct": {
               "ao_radius": 0.20000000298023224,
@@ -408,6 +410,12 @@
             },
             "/visible": {
               "Bool": true
+            },
+            "/render/denoise/engine": {
+              "Str": "Auto"
+            },
+            "/render/denoise/dlss": {
+              "Str": "Off"
             }
           }
         },
@@ -3311,7 +3319,9 @@
               "enabled": true,
               "interval": 128,
               "mode": "ColorAlbedoNormal",
-              "quality": "Balanced"
+              "quality": "Balanced",
+              "engine": "Auto",
+              "dlss": "Off"
             },
             "direct": {
               "ao_radius": 0.20000000298023224,
@@ -3442,6 +3452,12 @@
             },
             "/visible": {
               "Bool": true
+            },
+            "/render/denoise/engine": {
+              "Str": "Auto"
+            },
+            "/render/denoise/dlss": {
+              "Str": "Off"
             }
           }
         },
@@ -4698,8 +4714,10 @@
       }
     }
   },
-  "active_camera": "de5fd353-f352-47a9-920b-590174bb3c24",
-  "active_environment": "0fc02396-24c4-4b99-a00b-2b129829f259",
+  "slots": {
+    "active_camera": "de5fd353-f352-47a9-920b-590174bb3c24",
+    "active_environment": "0fc02396-24c4-4b99-a00b-2b129829f259"
+  },
   "first": 0,
   "last": 249,
   "fps": 24.0,
