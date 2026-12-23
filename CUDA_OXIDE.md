@@ -36,6 +36,10 @@ WarpBro keeps the embedded PTX and assembles CUBIN files after linking. See
    of the CUBIN's SHA-256. Preserve both files, the per-architecture directories and
    `WarpBro.cuda/.warpbro-aot`. Bootstrap uses this marker to identify the directory
    it can replace on the next build or remove for a PTX-only build.
+   Installation stages the executable and verifies every image before replacing
+   the installed files. If replacing the executable fails, the installer restores
+   the previous image directory. Windows may retain a running executable under
+   a temporary `.old` name until it can be removed.
 4. The loader uses the active CUDA context's compute capability and each module's
    embedded source hash. It checks the ELF header and digest before passing the image
    to CUDA. A failed lookup, validation or driver load falls back to embedded PTX

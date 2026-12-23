@@ -32,6 +32,40 @@ class NativeBuild(unittest.TestCase):
                 aot.targets(args, "sm_75", {})
             self.assertEqual(run.call_count, 2)
 
+    def test_install_rolls_back_when_replacing_binary_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            exe = root / "release" / bootstrap.BIN_NAME
+            dest = root / "bin" / bootstrap.BIN_NAME
+            exe.parent.mkdir()
+            dest.parent.mkdir()
+            exe.write_bytes(b"new")
+            dest.write_bytes(b"old")
+            old = dest.with_suffix(".cuda")
+            old.mkdir()
+            (old / ".warpbro-aot").touch()
+            (old / "saved").write_bytes(b"old image")
+            args = Namespace(force_install=False, cubins=False, cubin_arch=None,
+                             ptx_only=True, no_gpu=True)
+            with patch.multiple(bootstrap, RELEASE_BIN=exe, INSTALL_DIR=dest.parent), \
+                 patch.object(bootstrap, "build_env", return_value={}), \
+                 patch.object(bootstrap, "stage_ngx_dlls"):
+                for target in ("shutil.copy2", "tools.warpbro_aot._replace_binary"):
+                    with patch(target, side_effect=OSError("write failed")), self.assertRaises(OSError):
+                        bootstrap.run_install(args)
+                    self.assertEqual(dest.read_bytes(), b"old")
+                    self.assertEqual((old / "saved").read_bytes(), b"old image")
+                self.assertEqual(bootstrap.run_install(args), 0)
+                self.assertEqual(dest.read_bytes(), b"new")
+                self.assertFalse(old.exists())
+
+    def test_old_executable_reports_rebuild_command(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            subprocess, "run", side_effect=subprocess.CalledProcessError(1, "export")
+        ):
+            with self.assertRaisesRegex(RuntimeError, "bootstrap.py i -f"):
+                aot.stage(Path(tmp) / "old", ["sm_86"], {})
+
     def test_release_install_and_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

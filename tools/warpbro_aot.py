@@ -78,15 +78,18 @@ def targets(args, release_archs, env):
     return []
 
 
-def publish(exe: Path, images):
+def publish(exe: Path, images, *, binary=None):
     """Replace only a managed image tree, preserving the last set on staging errors."""
     dest = exe.with_suffix(".cuda")
     marker = ".warpbro-aot"
     if dest.exists() and (dest.is_symlink() or not (dest / marker).is_file()):
         raise RuntimeError(f"Unmanaged CUDA directory: {dest}")
-    if not images and not dest.exists():
+    if binary is None and not images and not dest.exists():
         return
     with tempfile.TemporaryDirectory(dir=exe.parent) as tmp:
+        staged = Path(tmp) / exe.name
+        if binary is not None:
+            shutil.copy2(binary, staged)
         ready = Path(tmp) / "ready"
         old = Path(tmp) / "old"
         if images:
@@ -102,13 +105,37 @@ def publish(exe: Path, images):
                     raise RuntimeError(f"CUDA image checksum mismatch: {out.name}")
         if dest.exists():
             dest.rename(old)
-        if images:
-            try:
+        try:
+            if images:
                 ready.rename(dest)
-            except OSError:
-                if old.exists():
-                    old.rename(dest)
-                raise
+            if binary is not None:
+                _replace_binary(staged, exe)
+        except OSError:
+            if images and not ready.exists():
+                dest.rename(ready)
+            if old.exists():
+                old.rename(dest)
+            raise
+
+
+def _replace_binary(staged: Path, exe: Path):
+    """On Windows a running executable can be renamed but cannot be overwritten."""
+    try:
+        staged.replace(exe)
+    except PermissionError:
+        if os.name != "nt" or not exe.is_file():
+            raise
+        retired = exe.with_name(f"{exe.name}.{staged.parent.name}.old")
+        exe.rename(retired)
+        try:
+            staged.replace(exe)
+        except OSError:
+            retired.rename(exe)
+            raise
+        try:
+            retired.unlink()
+        except PermissionError:
+            pass
 
 
 def stage(exe: Path, archs, env):
@@ -118,7 +145,12 @@ def stage(exe: Path, archs, env):
         return []
     with tempfile.TemporaryDirectory(dir=exe.parent) as tmp:
         inputs = Path(tmp) / "ptx"
-        subprocess.run([str(exe), "--export-cuda-ptx", str(inputs)], check=True, env=env)
+        try:
+            subprocess.run([str(exe), "--export-cuda-ptx", str(inputs)], check=True, env=env)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(
+                f"PTX export failed for {exe}. Rebuild an older release with python bootstrap.py i -f"
+            ) from exc
         images = assemble(sorted(inputs.glob("*.ptx")), archs, exe.parent.parent / "warpbro-aot", env)
     publish(exe, images)
     return images

@@ -91,7 +91,7 @@ pub(crate) fn require_native() -> bool {
 mod tests {
     use super::*;
     #[test]
-    fn cuda_image_identity_includes_source_and_device() {
+    fn native_image_identity_includes_source_and_device() {
         let exe = Path::new("WarpBro.exe");
         let path = path_for(exe, (8, 6), b"abc");
         assert_eq!(path, path_for(Path::new("WarpBro"), (8, 6), b"abc\0"));

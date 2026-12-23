@@ -542,8 +542,7 @@ def run_install(args: argparse.Namespace) -> int:
         args.images = aot.stage(RELEASE_BIN, aot.targets(args, CUBIN_ARCHS, env), env)
     dest = INSTALL_DIR / BIN_NAME
     INSTALL_DIR.mkdir(parents=True, exist_ok=True)
-    aot.publish(dest, args.images)
-    copy_replacing_locked(RELEASE_BIN, dest)
+    aot.publish(dest, args.images, binary=RELEASE_BIN)
     stage_ngx_dlls(INSTALL_DIR)
     ok(f"Installed {dest}")
     norm_install = os.path.normcase(os.path.normpath(str(INSTALL_DIR)))
