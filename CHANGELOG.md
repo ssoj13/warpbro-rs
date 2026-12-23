@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23
+
+- **Studio Timeline** (`f9cbe0c`, `egui-widgets-rs@093bf223`) skips node evaluation while the
+  document, playhead and panel settings stay unchanged. During playback it matches filtered
+  rows by ID in linear time and rebuilds the list if their order or membership changes.
+  Timeline channel discovery skips document-wide material and take lists. Both pickers remain
+  available in the Attribute Editor.
+
 ## 2026-12-13
 
 - **Upstream Lockfile Sync & `sl-*` Documentation Alignment (`0b2f21e`, `Cargo.lock`)**:
