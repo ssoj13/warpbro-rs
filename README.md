@@ -170,10 +170,13 @@ External dependencies provide tracing kernels, BSDF evaluation, and camera contr
     `cuda-drivers` or `nvidia-driver-*` inside WSL.
 - CUDA Toolkit 13.x, LLVM/`llc` 21 or newer, and clang (for bindgen).
 - Rust **1.99.1** (pinned in `rust-toolchain.toml`, the toolchain cuda-oxide pins for device code), with compiler-internal APIs enabled through `.cargo/config.toml` (see `rust-toolchain.toml`).
-- CUDA crates and the backend come from official [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust)
-  (`v0.5.0`), pinned in `bootstrap.py` to `4f3dfdba4514887e426c9bf89567133adbf9452c` (see [CUDA_OXIDE.md](CUDA_OXIDE.md)
-  for remaining fork deltas). Cargo fetches the checkout automatically.
-- `cargo-oxide` must come from the same repository and revision:
+- Cargo resolves the official [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust)
+  crates and code generation backend from `Cargo.lock`. Run
+  `cargo tree --locked -p cuda-device --depth 0` to check the revision.
+  Switching between workspaces with different revisions can rebuild the shared
+  compiler backend. This happens during development. The installed application
+  loads [native CUDA modules](#cuda-startup) independently of that compiler cache.
+- `bootstrap.py` pins the `cargo-oxide` command-line tool separately. Install it with
 
   ```sh
   cargo +1.99.1 install --force --locked --git https://github.com/NVIDIA/cuda-rust.git --rev 4f3dfdba4514887e426c9bf89567133adbf9452c cargo-oxide
