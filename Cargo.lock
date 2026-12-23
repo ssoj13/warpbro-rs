@@ -212,7 +212,7 @@ dependencies = [
 [[package]]
 name = "animation"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/animation-rs.git?branch=main#607e380c83c9ca62911b5984baa3832256e90e9f"
+source = "git+ssh://git@github.com/ssoj13/animation-rs.git?branch=main#63582d7336e93663082336bd19d4e33538d63fdd"
 dependencies = [
  "bitflags 2.13.2",
  "curves",
@@ -2093,19 +2093,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bvh-gpu"
-version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#d48d9d2406b5ef54ff935a64eceef9ae9a7282ec"
-dependencies = [
- "bytemuck",
- "glam",
- "gpu-info-rs 0.1.5 (registry+https://github.com/rust-lang/crates.io-index)",
- "log",
- "pt-core",
- "wgpu",
-]
-
-[[package]]
 name = "bytemuck"
 version = "1.25.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2213,7 +2200,7 @@ dependencies = [
 [[package]]
 name = "cam-controls"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "cam-viewport",
  "glam",
@@ -2223,7 +2210,7 @@ dependencies = [
 [[package]]
 name = "cam-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "glam",
 ]
@@ -4155,7 +4142,7 @@ dependencies = [
 [[package]]
 name = "egui-raw-input"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "egui",
  "wgpu-widgets",
@@ -4727,7 +4714,7 @@ dependencies = [
 [[package]]
 name = "flex-geom"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "glam",
 ]
@@ -7069,7 +7056,7 @@ dependencies = [
 [[package]]
 name = "nodes-chrome"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "glam",
  "log",
@@ -7086,7 +7073,7 @@ dependencies = [
 [[package]]
 name = "nodes-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "blake3",
  "box-rs",
@@ -7111,7 +7098,7 @@ dependencies = [
 [[package]]
 name = "nodes-egui"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "egui",
  "egui-raw-input",
@@ -7123,6 +7110,7 @@ dependencies = [
  "nodes-core",
  "nodes-interact",
  "nodes-view",
+ "serde",
  "wgpu",
  "wgpu-widgets",
  "winit",
@@ -7131,7 +7119,7 @@ dependencies = [
 [[package]]
 name = "nodes-interact"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "glam",
  "nodes-core",
@@ -7141,7 +7129,7 @@ dependencies = [
 [[package]]
 name = "nodes-model"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "box-rs",
  "log",
@@ -7152,16 +7140,15 @@ dependencies = [
 [[package]]
 name = "nodes-view"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#0e55bcfd3c9d145ac4612e6fd6667fa473078c3d"
+source = "git+ssh://git@github.com/ssoj13/nodes-rs.git?branch=main#8f6ce309f95672272c92d049580627c6a9cc9671"
 dependencies = [
  "bytemuck",
  "cam-controls",
  "cam-viewport",
  "glam",
- "gpu-info-rs 0.1.5 (git+ssh://git@github.com/ssoj13/gpu-info-rs.git?branch=main)",
+ "gpu-info-rs 0.1.5 (registry+https://github.com/rust-lang/crates.io-index)",
  "log",
  "nodes-core",
- "pt-renderer",
  "thiserror 2.0.21",
  "ui-theme",
  "wgpu",
@@ -7308,11 +7295,6 @@ dependencies = [
  "quote",
  "syn 2.0.119",
 ]
-
-[[package]]
-name = "nurbs"
-version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/nurbs-rs.git?branch=main#72b69198d255be535d5ba94bd92e5678c0c31d47"
 
 [[package]]
 name = "nv-bindgen"
@@ -8612,29 +8594,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "pt-megakernel"
-version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#d48d9d2406b5ef54ff935a64eceef9ae9a7282ec"
-dependencies = [
- "bvh-gpu",
- "bytemuck",
- "glam",
- "gpu-info-rs 0.1.5 (registry+https://github.com/rust-lang/crates.io-index)",
- "half",
- "log",
- "naga",
- "nurbs",
- "pt-core",
- "pt-integrator",
- "render-env",
- "render-settings",
- "render-sky",
- "standard-surface",
- "standard-surface-bsdf",
- "wgpu",
-]
-
-[[package]]
 name = "pt-nv-interop"
 version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#d48d9d2406b5ef54ff935a64eceef9ae9a7282ec"
@@ -8655,26 +8614,6 @@ dependencies = [
  "thiserror 2.0.21",
  "wgpu",
  "windows",
-]
-
-[[package]]
-name = "pt-renderer"
-version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#d48d9d2406b5ef54ff935a64eceef9ae9a7282ec"
-dependencies = [
- "bytemuck",
- "glam",
- "gpu-info-rs 0.1.5 (registry+https://github.com/rust-lang/crates.io-index)",
- "half",
- "log",
- "pt-core",
- "pt-megakernel",
- "rayon",
- "render-env",
- "render-settings",
- "serde",
- "standard-surface",
- "wgpu",
 ]
 
 [[package]]
@@ -9194,14 +9133,10 @@ name = "render-env"
 version = "0.1.0"
 source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#d48d9d2406b5ef54ff935a64eceef9ae9a7282ec"
 dependencies = [
- "anyhow",
  "bytemuck",
- "half",
  "image",
- "log",
  "pt-integrator",
  "rayon",
- "wgpu",
 ]
 
 [[package]]
@@ -9211,11 +9146,6 @@ source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#d48d9d2406b5
 dependencies = [
  "serde",
 ]
-
-[[package]]
-name = "render-sky"
-version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#d48d9d2406b5ef54ff935a64eceef9ae9a7282ec"
 
 [[package]]
 name = "renderdoc-sys"
@@ -9733,7 +9663,7 @@ dependencies = [
 [[package]]
 name = "sl-app"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "box-rs",
@@ -9755,7 +9685,7 @@ dependencies = [
 [[package]]
 name = "sl-chrome"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "egui",
  "indexmap",
@@ -9769,7 +9699,7 @@ dependencies = [
 [[package]]
 name = "sl-config"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "egui",
  "serde",
@@ -9779,7 +9709,7 @@ dependencies = [
 [[package]]
 name = "sl-controls"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "curves",
  "egui",
@@ -9790,7 +9720,7 @@ dependencies = [
 [[package]]
 name = "sl-dataview"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "egui",
  "serde",
@@ -9800,7 +9730,7 @@ dependencies = [
 [[package]]
 name = "sl-dev"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "crashdump-rs",
@@ -9818,7 +9748,7 @@ dependencies = [
 [[package]]
 name = "sl-panels"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "box-rs",
  "egui",
@@ -9834,7 +9764,7 @@ dependencies = [
 [[package]]
 name = "sl-splash"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "egui",
  "epaint_default_fonts",
@@ -9849,7 +9779,7 @@ dependencies = [
 [[package]]
 name = "sl-studio"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "anyhow",
  "appbus-rs",
@@ -9901,7 +9831,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-browser"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -9916,7 +9846,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "animation",
  "bytemuck",
@@ -9945,7 +9875,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-doc"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "animation",
  "appbus-rs",
@@ -9962,7 +9892,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-export"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "bytemuck",
@@ -9988,7 +9918,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-inspector"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10006,7 +9936,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-jobs"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10022,7 +9952,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-materials"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10038,7 +9968,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-node-editor"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10057,7 +9987,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-outliner"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10074,7 +10004,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-profiler"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10087,7 +10017,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-project"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10103,7 +10033,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-render"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "bytemuck",
  "crashdump-rs",
@@ -10127,7 +10057,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-scene"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "animation",
  "appbus-rs",
@@ -10148,7 +10078,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-settings"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10165,7 +10095,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-takes"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "egui",
@@ -10180,7 +10110,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-timeline"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "curves",
@@ -10200,7 +10130,7 @@ dependencies = [
 [[package]]
 name = "sl-studio-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "camera",
@@ -10217,7 +10147,7 @@ dependencies = [
 [[package]]
 name = "sl-timeline"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "egui",
  "exr-core",
@@ -10235,7 +10165,7 @@ dependencies = [
 [[package]]
 name = "sl-viewport"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -10261,7 +10191,7 @@ dependencies = [
 [[package]]
 name = "sl-window"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "appbus-rs",
  "crashdump-rs",
@@ -10473,18 +10403,6 @@ name = "stable_deref_trait"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
-
-[[package]]
-name = "standard-surface"
-version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/render-rs.git?branch=main#d48d9d2406b5ef54ff935a64eceef9ae9a7282ec"
-dependencies = [
- "bytemuck",
- "glam",
- "pt-core",
- "standard-surface-bsdf",
- "wgpu",
-]
 
 [[package]]
 name = "standard-surface-bsdf"
@@ -11367,7 +11285,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 [[package]]
 name = "ui-theme"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "flex-geom",
  "glam",
@@ -12045,7 +11963,7 @@ dependencies = [
 [[package]]
 name = "video-io-egui"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#21eb45325f02b29c4d2b7bc7c8153e083b7ed4da"
+source = "git+ssh://git@github.com/ssoj13/egui-widgets-rs.git?branch=main#093bf223691ba527e1f0eeee6ff8ec8b65348796"
 dependencies = [
  "egui",
  "serde",
@@ -12522,7 +12440,7 @@ dependencies = [
 [[package]]
 name = "wgpu-node"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "bytemuck",
  "glam",
@@ -12534,7 +12452,7 @@ dependencies = [
 [[package]]
 name = "wgpu-pick"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "log",
  "wgpu",
@@ -12543,7 +12461,7 @@ dependencies = [
 [[package]]
 name = "wgpu-text"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "bytemuck",
  "etagere",
@@ -12557,7 +12475,7 @@ dependencies = [
 [[package]]
 name = "wgpu-tube"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "bytemuck",
  "glam",
@@ -12585,7 +12503,7 @@ dependencies = [
 [[package]]
 name = "wgpu-widgets"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "arboard",
  "glam",
@@ -12596,7 +12514,7 @@ dependencies = [
 [[package]]
 name = "wgpu-widgets-core"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "bytemuck",
  "flex-geom",
@@ -12612,7 +12530,7 @@ dependencies = [
 [[package]]
 name = "wgpu-widgets-graph"
 version = "0.1.0"
-source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#6a7b1d860d0b248e51f85b553c6cbbb7ac4ecd12"
+source = "git+ssh://git@github.com/ssoj13/wgpu-widgets-rs.git?branch=main#2fcd1bff8a306e430023ac2b59c190f713c5756d"
 dependencies = [
  "glam",
  "wgpu-widgets-core",
