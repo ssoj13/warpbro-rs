@@ -493,28 +493,33 @@ QP/preset tradeoff and verified zero-origin rational video timing on determinist
 
 ## CUDA startup
 
-The kernels are PTX that the NVIDIA driver compiles for the installed GPU on first use and
-keeps in its disk JIT cache. A cold compile takes about a minute and a half; the renderer,
-material previews and Gallery wait for it. Release archives avoid it on most GPUs:
+On first use, the NVIDIA driver compiles PTX for the installed GPU and stores the result in
+its disk JIT cache. The renderer, material previews and Gallery wait for the kernels they
+need. Run `WarpBro --warmup` before an interactive session to prepare both rendering backends.
+
+On December 23, 2026, the first `WarpBro --warmup` run with the PTX-only release
+`f9cbe0c` on Windows took 925.17 s for CUDA, including 615.42 s for `fractal-kernels-g0`.
+The WGPU stage then took 2.35 s on Vulkan. These timings describe one run on an RTX 3080 Ti
+with CUDA 13.3. Cache state, driver and build options affect startup time.
 
 - A release archive (CI, tag builds; locally `python bootstrap.py b --cubins`) also carries
   ready cubins for sm_75, sm_86, sm_89 and sm_120 (RTX 20, 30, 40 and 50 series) in one
-  compressed fat binary next to the sm_75 PTX. Those GPUs load in a fraction of a second. Any
+  compressed fat binary next to the sm_75 PTX. Matching cubins skip PTX compilation. Any
   other GPU, or a driver older than CUDA 13 that cannot read the fat binary, falls back to the
   PTX and its JIT compile; `CUDA_OXIDE_VERBOSE=1` reports the fallback.
 - `python bootstrap.py b` (PTX only) warms the cache for the executable it built, on this GPU,
   before reporting success (`--skip-warmup` skips it).
-- On the PTX route, `WarpBro --warmup` warms the cache ahead of time: it creates the
-  context, loads and validates the module, and exits. On a machine where CUDA does not come up
-  it prints `CUDA unavailable, not warmed: <reason>` and still warms WGPU; it never reports
-  CUDA as ready when only WGPU initialized. A driver update, another GPU, a cleared
-  cache or `CUDA_CACHE_DISABLE` means warming again; `CUDA_CACHE_PATH` and
-  `CUDA_CACHE_MAXSIZE` must match between warm-up and use.
+- `WarpBro --warmup` loads the world and startup scene modules, then initializes WGPU.
+  Use `WarpBro --warmup --all` to include every CUDA family group. If CUDA cannot start,
+  WarpBro prints `CUDA unavailable, not warmed: <reason>` and still warms WGPU.
+  A driver update, GPU change or cleared cache may trigger recompilation. Keep
+  `CUDA_CACHE_PATH` and `CUDA_CACHE_MAXSIZE` consistent between warm-up and use,
+  and leave `CUDA_CACHE_DISABLE` unset to allow caching.
 
-The eight OFX Direct entry points (`direct_*`, about a quarter of the PTX) are built only with
-fractal-kernels' `direct` feature, which WarpBro does not enable; it never dispatches them. With
-`RUST_LOG=info` the log records `context ready in` and `kernels ready in` (module
-`WarpBro::render`) separately.
+WarpBro enables the `fractal-kernels` feature `direct` in [Cargo.toml](Cargo.toml).
+Set `RUST_LOG=info` to see separate timings for CUDA context creation (`context ready in`)
+and the initial module load (`kernels ready in`). The `CUDA ready` line in `--warmup` includes
+both stages and the additional modules selected for warm-up.
 
 ## Performance
 
