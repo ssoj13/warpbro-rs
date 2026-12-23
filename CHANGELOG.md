@@ -2,6 +2,12 @@
 
 ## 2026-12-23
 
+- **CUDA startup**. Local builds and installs assemble native CUDA modules for the detected GPU.
+  `--cubin-arch` selects explicit targets, `--cubins` builds the distribution set and
+  `--ptx-only` skips assembly. The loader checks the adjacent `WarpBro.cuda/` files and
+  falls back to embedded PTX. [Strict warm-up](README.md#cuda-startup) checks all family
+  groups without JIT fallback.
+
 - **Studio Timeline** (`f9cbe0c`, `egui-widgets-rs@093bf223`) skips node evaluation while the
   document, playhead and panel settings stay unchanged. During playback it matches filtered
   rows by ID in linear time and rebuilds the list if their order or membership changes.

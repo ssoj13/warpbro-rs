@@ -191,9 +191,19 @@ flowchart TD
   ng[engine::new_gpu] --> wce[WarpBroComputeEngine::new]
   wce -->|CudaEngine::new ok| cu[CUDA available]
   wce -->|CUDA fails: log::warn| wonly[WGPU only]
-  warm[main --warmup] -->|engine::warmup_cuda| wc{CUDA loads?}
-  wc -->|yes| ready[CUDA ready: device]
-  wc -->|no| unav[CUDA unavailable, not warmed]
+  export["WarpBro --export-cuda-ptx DIR"] --> src["Embedded kernel and post PTX"]
+  src --> asm["ptxas -O3 per architecture"]
+  asm --> imgs["WarpBro.cuda / sm / source hash + digest"]
+  warm["WarpBro --warmup or --warmup --all"] --> wc{"Native CUDA images load?"}
+  imgs --> wc
+  wc -->|yes| ready[CUDA ready]
+  wc -->|no| strict{"WARPBRO_REQUIRE_CUBIN=1?"}
+  strict -->|yes| stop[Warm-up fails]
+  strict -->|no| jit{"Embedded PTX loads?"}
+  jit -->|yes| ready
+  jit -->|no| unav[CUDA unavailable]
+  ready --> wgw[WGPU warm-up]
+  unav --> wgw
 
   step[execute_step scene] --> rb{resolve_backend}
   rb -->|Auto with CUDA, or explicit Cuda| cuk["CUDA kernels<br/>unknown family gives RenderError::Scene"]

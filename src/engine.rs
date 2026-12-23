@@ -17,6 +17,8 @@
 //! M4: Zero-copy Vulkan/DX12 <-> CUDA presentation via `pt_nv_interop::PairedGpuContext` and
 //! `InteropFrameTargets` (`SharedImageTarget`) + CUDA `surf2d_write` tonemap kernel.
 
+pub(crate) mod native;
+
 use std::collections::HashMap;
 use std::ffi::c_void;
 use std::sync::{Arc, OnceLock};
@@ -586,8 +588,8 @@ pub fn init_warpbro() {
     });
 }
 
-/// Load the embedded CUDA modules on device 0, which makes the driver JIT-compile and cache
-/// the PTX, and return the device name. By default warms the world module plus the startup
+/// Load native CUDA images or embedded PTX on device 0 and return its name.
+/// By default warm the world module plus the startup
 /// classic group (`fractal-kernels-g0`, covering Mandelbulb and the Quaternion Julia swatch);
 /// pass `all = true` (`--warmup --all`) to pre-warm every family group (`g0..g6`).
 pub fn warmup_cuda(all: bool) -> Result<String, String> {
@@ -738,29 +740,35 @@ fn find_ptx_const_symbol<'a>(ptx: &'a [u8], suffix: &str) -> Option<&'a str> {
     None
 }
 
+/// Startup and offline assembly must select exactly the same embedded modules.
+fn kernel_slots() -> Result<Vec<KernelModuleSlot>, String> {
+    let embedded = cuda_core::embedded::embedded_modules_from_current_exe()
+        .map_err(|e| format!("embedded CUDA modules: {e:?}"))?;
+    let mut slots = Vec::new();
+    for bundle in embedded {
+        let Some(ptx) = bundle.payload(cuda_core::embedded::ArtifactPayloadKind::Ptx) else {
+            continue;
+        };
+        let Some(params_symbol) = find_ptx_const_symbol(ptx, "PARAMS").map(str::to_owned) else {
+            continue;
+        };
+        slots.push(KernelModuleSlot {
+            bundle,
+            params_symbol,
+            loaded: None,
+        });
+    }
+    Ok(slots)
+}
+
 impl FractalModule {
     fn load(ctx: &Arc<CudaContext>) -> Result<Self, String> {
-        let embedded = cuda_core::embedded::embedded_modules_from_current_exe()
-            .map_err(|e| format!("embedded CUDA modules: {e:?}"))?;
-        let mut slots = Vec::new();
+        let slots = kernel_slots()?;
         let mut entry_to_slot = HashMap::new();
-        for bundle in embedded {
-            let Some(ptx) = bundle.payload(cuda_core::embedded::ArtifactPayloadKind::Ptx) else {
-                continue;
-            };
-            let Some(params_symbol) = find_ptx_const_symbol(ptx, "PARAMS").map(str::to_owned)
-            else {
-                continue;
-            };
-            let slot_idx = slots.len();
-            for entry in &bundle.bundle().entries {
+        for (slot_idx, slot) in slots.iter().enumerate() {
+            for entry in &slot.bundle.bundle().entries {
                 entry_to_slot.insert(entry.symbol.clone(), slot_idx);
             }
-            slots.push(KernelModuleSlot {
-                bundle,
-                params_symbol,
-                loaded: None,
-            });
         }
         let world_slot = *entry_to_slot.get("adapt").ok_or_else(|| {
             "no embedded fractal-kernels CUDA module found (missing adapt)".to_string()
@@ -771,9 +779,7 @@ impl FractalModule {
         let params_pinned_1 = PinnedHostBuffer::<f32>::zeroed(ctx, P_COUNT)
             .map_err(|e| format!("pinned params 1: {e:?}"))?;
 
-        let post_module = ctx
-            .load_module_from_image(POST_PTX.as_bytes())
-            .map_err(|e| format!("load post PTX: {e:?}"))?;
+        let post_module = native::load(ctx, "post", POST_PTX.as_bytes())?;
         let untile_fn = post_module
             .load_function("untile_normalize_f4")
             .map_err(|e| format!("load untile_normalize_f4: {e:?}"))?;
@@ -846,9 +852,11 @@ impl FractalModule {
                 &format!("CUDA {}", slot.bundle.name()),
                 None,
             );
-            let module = slot
+            let ptx = slot
                 .bundle
-                .load(&self.ctx)
+                .payload(cuda_core::embedded::ArtifactPayloadKind::Ptx)
+                .ok_or_else(|| RenderError::Device("missing kernel PTX".into()))?;
+            let module = native::load(&self.ctx, slot.bundle.name(), ptx)
                 .map_err(|e| device("load fractal-kernels module", e))?;
             drop(compile_timer);
             sl_studio::render_diagnostics::wake();

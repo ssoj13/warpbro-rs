@@ -193,20 +193,19 @@ External dependencies provide tracing kernels, BSDF evaluation, and camera contr
 ## Build and run
 
 On Windows, `python bootstrap.py d --fix` sets up the Rust tools, then `python bootstrap.py b`
-builds the release binary `target/release/WarpBro.exe`. The bootstrap discovers the MSVC, Windows SDK and CUDA environment
-through `vcv-rs`, so a Developer Command Prompt is unnecessary. After linking, it initializes
-the exact executable's CUDA module and parameter block to warm the driver's JIT cache, and
-opens the WGPU device with its shader module and post pipelines. WGPU trace pipelines compile
-per fractal family on first use (seconds) and are kept on disk by the driver and gpu-info.
-A module/ABI initialization failure now fails the build instead of appearing only in the UI.
-Use `--skip-warmup` for packaging/cross-builds without a GPU. For a direct
-`cargo oxide build`, run `target/release/WarpBro --warmup` afterward.
+builds the release binary `target/release/WarpBro.exe` by default. If you set `CARGO_TARGET_DIR`,
+replace `target` in the paths below with that directory. Bootstrap discovers the MSVC, Windows SDK
+and CUDA environment through `vcv-rs`, so a Developer Command Prompt is unnecessary. It detects the GPU
+with `nvidia-smi`, assembles [native CUDA modules](#cuda-startup) and runs `--warmup`.
+Use `--skip-warmup` to skip this last step. Use `--no-gpu` to skip device discovery and
+warm-up when packaging on a host without a GPU. WGPU trace pipelines compile per family
+on first use.
 
 On Linux / WSL2:
 
 ```sh
 export CUDA_HOME=/usr/local/cuda CUDA_OXIDE_LLC=/usr/bin/llc-22
-python bootstrap.py r                                  # build, warm the CUDA cache, then open
+python bootstrap.py r                                  # build, warm up, then open
 ./target/release/WarpBro --gallery out 1920 1080 256    # every preset to out/*.png
 ./target/release/WarpBro --bench 960 540 32             # timing table (needs SPP >= 2)
 ```
@@ -493,28 +492,53 @@ QP/preset tradeoff and verified zero-origin rational video timing on determinist
 
 ## CUDA startup
 
-On first use, the NVIDIA driver compiles PTX for the installed GPU and stores the result in
-its disk JIT cache. The renderer, material previews and Gallery wait for the kernels they
-need. Run `WarpBro --warmup` before an interactive session to prepare both rendering backends.
+Local builds and installs target each distinct compute capability reported by `nvidia-smi`.
+For example, an RTX 3080 Ti selects `sm_86`. Bootstrap assembles embedded PTX with `ptxas` and puts
+the native modules in `WarpBro.cuda/` beside the executable. Keep that directory with
+the binary when copying a build. A matching module avoids driver PTX compilation.
+
+| Command | CUDA images |
+|---|---|
+| `python bootstrap.py b` or `python bootstrap.py i` | Build or install for the local GPU |
+| `python bootstrap.py b --cubin-arch sm_86,sm_89` | Select specific architectures |
+| `python bootstrap.py b --no-gpu --cubins` | Build for `sm_75,sm_86,sm_89,sm_120` without opening a GPU |
+| `python bootstrap.py b --ptx-only` | Skip native assembly |
+| `python bootstrap.py ci` | Skip GPU detection and warm-up. Tag builds add `--cubins` explicitly. |
+
+The loader checks each module against the current GPU and embedded PTX. A missing, damaged
+or rejected image triggers a warning and a driver JIT compile from PTX if needed. Set
+`RUST_LOG=info` to see native loads. See [CUDA packaging](CUDA_OXIDE.md#native-cuda-packaging)
+for cache keys and file layout.
+
+`WarpBro --warmup` loads the post-processing, world and startup modules, then initializes WGPU.
+When bootstrap detects local targets, it requires native images for this startup check.
+Running the executable directly without strict mode allows WGPU warm-up to continue after
+`CUDA unavailable, not warmed`. To require native images for **all** CUDA family groups,
+run this PowerShell command in the project root. It sets the variable only for the child process.
+
+```powershell
+cmd.exe /d /c "set WARPBRO_REQUIRE_CUBIN=1&& target\release\WarpBro.exe --warmup --all"
+```
+
+On Linux or WSL2 use `WARPBRO_REQUIRE_CUBIN=1 ./target/release/WarpBro --warmup --all`.
+Check the exit status and the CUDA and WGPU messages. Run this on each target GPU.
 
 On December 23, 2026, the first `WarpBro --warmup` run with the PTX-only release
 `f9cbe0c` on Windows took 925.17 s for CUDA, including 615.42 s for `fractal-kernels-g0`.
 The WGPU stage then took 2.35 s on Vulkan. These timings describe one run on an RTX 3080 Ti
 with CUDA 13.3. Cache state, driver and build options affect startup time.
 
-- A release archive (CI, tag builds; locally `python bootstrap.py b --cubins`) also carries
-  ready cubins for sm_75, sm_86, sm_89 and sm_120 (RTX 20, 30, 40 and 50 series) in one
-  compressed fat binary next to the sm_75 PTX. Matching cubins skip PTX compilation. Any
-  other GPU, or a driver older than CUDA 13 that cannot read the fat binary, falls back to the
-  PTX and its JIT compile; `CUDA_OXIDE_VERBOSE=1` reports the fallback.
-- `python bootstrap.py b` (PTX only) warms the cache for the executable it built, on this GPU,
-  before reporting success (`--skip-warmup` skips it).
-- `WarpBro --warmup` loads the world and startup scene modules, then initializes WGPU.
-  Use `WarpBro --warmup --all` to include every CUDA family group. If CUDA cannot start,
-  WarpBro prints `CUDA unavailable, not warmed: <reason>` and still warms WGPU.
-  A driver update, GPU change or cleared cache may trigger recompilation. Keep
-  `CUDA_CACHE_PATH` and `CUDA_CACHE_MAXSIZE` consistent between warm-up and use,
-  and leave `CUDA_CACHE_DISABLE` unset to allow caching.
+With the same RTX 3080 Ti and driver 621.24 the installed native build took **1.614 s**
+to warm CUDA (including **68 ms** for g0), then 1.994 s for Vulkan. A separate
+`--warmup --all` took 1.807 s for CUDA. Both used `WARPBRO_REQUIRE_CUBIN=1` and
+`CUDA_DISABLE_PTX_JIT=1`. The CUDA benchmark completed 38 presets at 128×72 and
+2 spp under those same restrictions. These are startup checks, not a rendering throughput
+comparison. The nine sm_86 images occupy 200,963,496 bytes before checksums.
+Initial assembly still takes minutes per large family. Subsequent installs can reuse unchanged
+images even after a host-only rebuild.
+
+For the PTX fallback, keep `CUDA_CACHE_PATH` and `CUDA_CACHE_MAXSIZE` consistent between
+warm-up and use. Leave `CUDA_CACHE_DISABLE` unset to allow driver caching.
 
 WarpBro enables the `fractal-kernels` feature `direct` in [Cargo.toml](Cargo.toml).
 Set `RUST_LOG=info` to see separate timings for CUDA context creation (`context ready in`)

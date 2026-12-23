@@ -50,6 +50,10 @@ top of the shared `sl-studio` widget (`egui-widgets-rs/crates/sl/studio`):
   2. Pluggable `WarpBroComputeEngine` (`src/engine.rs` implementing `sl_studio::render::ComputeEngine`):
      - **CUDA**: 234 compile-time specialized kernel entries from `fractal-rs` (`fractal-kernels`),
        compiled to PTX by `cuda-oxide` and linked via `#[cuda_module]`.
+       [Native packaging](CUDA_OXIDE.md#native-cuda-packaging) uses that executable's
+       kernel and post-processing PTX. Verify each packaged architecture with
+       `WARPBRO_REQUIRE_CUBIN=1` and `WarpBro --warmup --all`. Record the GPU,
+       driver and selected images when comparing native loads with PTX startup.
      - **WGPU**: 28 per-family WGSL shader modules + 1 dynamic 28-way module (`src/formulas.wgsl`
        injected into `sl-studio-render` via `render_wgpu::set_custom_shader_hook`).
   3. Built-in templates (`src/templates.rs`, 14 templates) and procedural animated presets

@@ -238,8 +238,15 @@ IoService thread: settings / scenes / bookmarks (tmp + rename), frame and window
   into `ALL`, never into a string table.
 - The WGPU backend is `sl-studio-render`'s `WgpuComputeEngine` (delegated); WarpBro adds only the shader
   hook. Unknown family codes are a miss in WGSL and CUDA alike.
-- `--warmup` loads CUDA directly (`engine::warmup_cuda`) and reports it unavailable instead of
-  falling back; unknown `--options` are errors, not the GUI.
+- Keep [native CUDA packaging](CUDA_OXIDE.md#native-cuda-packaging) tied to the linked executable.
+  Export kernel PTX and the post module with `--export-cuda-ptx DIR`. Preserve the matching
+  `WarpBro.cuda/` directory, including `.warpbro-aot` and raw digest files, on install
+  and in native archives.
+  Upstream ignores the old fork's `CUDA_OXIDE_CUBIN_ARCHS`.
+- Bootstrap requires native startup modules when it detects local targets. Direct
+  `--warmup` can still succeed on WGPU when CUDA fails. For a native release check,
+  set `WARPBRO_REQUIRE_CUBIN=1` and run `WarpBro --warmup --all` on each target GPU.
+  Unknown CLI options remain errors.
 - Clip radii are derived, not fixed: `mandelbox_reach` / `kifs_reach` (`fractal_node.rs`) give
   a ball that holds the set from the instance parameters, and the clip is the max of that and
   the framing-based one. A new parameter that moves a set outward needs the same treatment,
@@ -260,6 +267,9 @@ IoService thread: settings / scenes / bookmarks (tmp + rename), frame and window
 - [ ] Complete `.ok()` sweep part 2 (`nodes() -> Result`) & resolve operator decisions Q2 `conn` and Q4 `path_convergence.rs` (see [PLAN.md](PLAN.md) Section C).
 
 ## Changelog
+
+- **2026-12-23** Local CUDA assembly uses the linked PTX, a per-module cache and adjacent
+  architecture directories. Strict warm-up checks all native modules with `--all`.
 
 - **2026-12-13 (`0b2f21e`)**: Synced `Cargo.lock` to `egui-widgets-rs@ca2de74` (unified `UiDensity`/`AttrMetrics` SSOT, built-in top-bar `LayoutManager`, per-node-type inspector presets, `ViewportFeatures`), `NVIDIA/cuda-rust@6450374d9b`, and `nv-rs@008783a7`, and updated studio crate/path documentation (`sl-studio`, `sl-studio-render`).
 - **2026-12-12**: Synced `sl-studio` `preset-warpbro` (`egui-widgets-rs@80e2152`) and defaulted WarpBro to the `SkinId::Obsidian` dark-chrome theme (`src/main.rs`): unified `UiDensity` (`UiDensity::COMPACT`) + `AttrMetrics` SSOT with 19 live `appbus` settings sliders (`Settings -> Workspace`), solid `4x11 pt` `SlimSlider` handle, built-in top-bar `LayoutManager` layout switcher (`Studio` preset + user-saved layouts isolated in `~/.warpbro`), per-node-type Attribute Editor `PresetStore` (`+ / -`, 2-click armed overwrite, atomic `WorldCommand::Batch` undo), 16-panel `preset-warpbro` (`NodeEditor`, `Project`, `Jobs`, `Profiler`, `LogBuffer` via `Window`), and icon-only Phosphor viewport shelf with A/B `SplitWipeOverlay` reference pinning, 5 GPU video `scopes`, `Film Gate`, `Guides`, and `Corner HUD`.

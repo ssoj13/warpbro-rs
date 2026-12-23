@@ -241,8 +241,15 @@ fn main() -> anyhow::Result<()> {
     engine::init_warpbro();
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
-        // Build-time warmup, without a window or scene state: the CUDA driver JIT-caches the
-        // embedded module, and the WGPU device opens with its dynamic module and post pipelines
+        Some("--export-cuda-ptx") => {
+            check_args(&args, 1, &[])?;
+            let dir = args
+                .get(2)
+                .ok_or_else(|| anyhow::anyhow!("missing PTX output directory"))?;
+            engine::native::export(std::path::Path::new(dir))
+        }
+        // Build-time warmup validates native images or warms the PTX fallback.
+        // The WGPU device opens with its dynamic module and post pipelines
         // (trace pipelines compile per family module on first use, then come from disk).
         // A machine without CUDA (another vendor's GPU) still warms WGPU, so a missing CUDA
         // is reported, not fatal; it is never reported as ready.
@@ -252,6 +259,7 @@ fn main() -> anyhow::Result<()> {
             let started = std::time::Instant::now();
             match engine::warmup_cuda(all) {
                 Ok(name) => println!("CUDA ready: {name} ({:?})", started.elapsed()),
+                Err(error) if engine::native::require_native() => anyhow::bail!("{error}"),
                 Err(error) => println!("CUDA unavailable, not warmed: {error}"),
             }
             let started = std::time::Instant::now();

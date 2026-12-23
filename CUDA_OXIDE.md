@@ -15,15 +15,34 @@ This note tracks what is already upstream, what we preserved locally, and the re
 | Fixed alloca hoisting into entry block | Upstream (`NVIDIA/cuda-rust#1682`). |
 | Local-memory-free `sin_cos` (Cody-Waite, avoids Payne-Hanek 7-word local table) | Preserved in-tree: moved to SSOT `standard_surface_bsdf::sin_cos_device` (`render-rs@8cf4fe7`), used by `pt-integrator` and `fractal-kernels` (`fractal-rs@a74abbb`). Pure Rust (`f32::mul_add` + `f32::round_ties_even`), zero `cuda-device` dependency. |
 
-## 2. Open Deltas Still To Resolve
+## Native CUDA packaging
 
-### A. AOT Multi-Arch Fatbin (`--cubins` / `CUDA_OXIDE_CUBIN_ARCHS`)
-- **What was in `cuda-rust_b`**: `0ff079618`, `0a7c4f6da` — `cuda-artifact-finalizer::fatbin` + `CUDA_OXIDE_CUBIN_ARCHS` (`sm_75,sm_86,sm_89,sm_120`) embedded pre-assembled cubins ahead of the PTX in one fat binary, and `cuda-core` loaded cubin-then-PTX fallback.
-- **Current impact on WarpBro**:
-  - Regular local builds (`python bootstrap.py b`) are **unaffected** (they embed PTX and run `--warmup` to populate the local driver JIT cache).
-  - Distribution builds (`python bootstrap.py b --cubins` / `ci`) **silently ignore** `CUDA_OXIDE_CUBIN_ARCHS` on upstream `NVIDIA/cuda-rust`; end users on RTX 20/30/40/50 GPUs will pay first-launch PTX JIT compilation instead of instant cubin load.
-- **To resolve**:
-  - [ ] Decide whether to open an upstream PR to `NVIDIA/cuda-rust` for multi-arch AOT fatbin embedding (`CUDA_OXIDE_CUBIN_ARCHS`), or update `bootstrap.py --cubins` to either fail loudly when unsupported or assemble/package cubins externally.
+The pinned upstream compiler ignores the old fork's `CUDA_OXIDE_CUBIN_ARCHS`.
+WarpBro keeps the embedded PTX and assembles CUBIN files after linking. See
+[CUDA startup](README.md#cuda-startup) for build options and a strict verification command.
+
+1. `WarpBro --export-cuda-ptx DIR` creates a **new** directory without opening a GPU.
+   [The exporter](src/engine/native.rs) takes the kernel bundles containing `PARAMS`
+   from this executable, checks for the world entry `adapt`, and adds `post.ptx`.
+   It removes a trailing NUL from a bundle before hashing and writing its PTX.
+2. [The assembler](tools/warpbro_aot.py) finds `ptxas` via `CUDA_OXIDE_PTXAS` or
+   `PATH` and runs it with `-arch=<sm> -O3 --split-compile=3`. Each cache entry under
+   `target/warpbro-aot/` depends on the PTX bytes, assembler executable and flags.
+   The cache follows `CARGO_TARGET_DIR` when set. A cached image must match its SHA-256
+   digest before reuse.
+3. The deliverable contains `WarpBro.cuda/sm_86/<sourceSHA>.cubin` and a sibling
+   `<sourceSHA>.sha256` for each module on an `sm_86` target. The file stem is the
+   hexadecimal SHA-256 of the exported PTX. The digest file contains the **32 raw bytes**
+   of the CUBIN's SHA-256. Preserve both files, the per-architecture directories and
+   `WarpBro.cuda/.warpbro-aot`. Bootstrap uses this marker to identify the directory
+   it can replace on the next build or remove for a PTX-only build.
+4. The loader uses the active CUDA context's compute capability and each module's
+   embedded source hash. It checks the ELF header and digest before passing the image
+   to CUDA. A failed lookup, validation or driver load falls back to embedded PTX
+   unless `WARPBRO_REQUIRE_CUBIN=1`. Use `--warmup --all` with that setting to check
+   every group. Ordinary warm-up covers only the startup subset.
+
+## 2. Remaining fork differences
 
 ### B. OptiX Rust-Device Compiler Support (Affects `nv-rs` / `render-rs` OptiX Device Kernels, Not WarpBro)
 - **What was in `cuda-rust_b`** (all marked as upstream PR candidates in `FORK.md`):

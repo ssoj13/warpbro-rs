@@ -6,9 +6,9 @@ Cross-platform-ish (Linux / WSL2), Python 3, stdlib only. Adapted from the gitne
 bootstrap.
 
 WarpBro builds through cuda-oxide: its GPU kernels (fractal-rs `fractal-kernels`) are Rust compiled to PTX by the
-rustc_codegen_cuda backend, which `cargo oxide` enables. Builds warm the CUDA driver's JIT
-cache and open the WGPU device with its shader module and post pipelines before reporting
-success, so the next workspace launch does not wait for a cold compile.
+rustc_codegen_cuda backend, which `cargo oxide` enables. Builds assemble native CUDA
+images for the detected device and warm the startup modules and WGPU pipelines.
+The executable retains PTX for other devices.
 Plain `cargo build` cannot link them (build.rs stops it with an explanation). This script checks the toolchain first, then drives
 `cargo oxide`.
 
@@ -17,7 +17,7 @@ Toolchain (see README.md):
     CUDA Toolkit 13.x (nvcc, libNVVM, nvJitLink)      CUDA_HOME, default /usr/local/cuda
     LLVM llc 21+ and clang + libclang headers         CUDA_OXIDE_LLC, default newest llc-2x
     rustup toolchain 1.99.1 (rust-toolchain.toml) + rust-src rustc-dev llvm-tools
-    cargo-oxide from our fork at CUDA_OXIDE_REV       python bootstrap.py d --fix
+    cargo-oxide from NVIDIA/cuda-rust at CUDA_OXIDE_REV       python bootstrap.py d --fix
 
 Commands:
     d(octor)      Check the toolchain (--fix installs the rustup / cargo-oxide parts)
@@ -56,6 +56,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from tools import warpbro_aot as aot
 
 
 ROOT_DIR = Path(__file__).parent.resolve()
@@ -63,15 +64,14 @@ IS_WINDOWS = platform.system() == "Windows"
 IS_WSL = "microsoft" in platform.release().lower()
 
 BIN_NAME = "WarpBro.exe" if IS_WINDOWS else "WarpBro"
-RELEASE_BIN = ROOT_DIR / "target" / "release" / BIN_NAME
+TARGET_DIR = Path(os.environ.get("CARGO_TARGET_DIR") or ROOT_DIR / "target").resolve()
+RELEASE_BIN = TARGET_DIR / "release" / BIN_NAME
 INSTALL_DIR = Path(os.environ.get("CARGO_HOME") or (Path.home() / ".cargo")) / "bin"
 
 CUDA_OXIDE_GIT = "https://github.com/NVIDIA/cuda-rust.git"
 CUDA_OXIDE_REV = "4f3dfdba4514887e426c9bf89567133adbf9452c"
 RUST_COMPONENTS = ["rust-src", "rustc-dev", "rust-analyzer", "clippy", "rustfmt", "llvm-tools"]
-# Release builds (`--cubins`) also embed cubins for these GPUs (RTX 20/30/40/50), assembled
-# from the sm_75 PTX by cuda-oxide into one fat binary ahead of that PTX: those GPUs skip the
-# first-launch JIT, any other GPU or an older driver still JIT-compiles the PTX.
+# Optional multi-architecture distribution. Local builds target only detected GPUs.
 CUBIN_ARCHS = "sm_75,sm_86,sm_89,sm_120"
 MIN_LLVM = 21
 MIN_CUDA_MAJOR = 13
@@ -377,24 +377,23 @@ def build(args: argparse.Namespace) -> int:
     if not doctor(fix=False, full=False, gpu=not no_gpu):
         err("Toolchain incomplete: python bootstrap.py d --fix")
         return 1
-    cmd = ["cargo", "oxide", "build", *arch_args(args)]
+    cmd = ["cargo", "oxide", "build", *arch_args(args), "--cargo-target-dir", str(TARGET_DIR),
+           "--", "--release", "--locked"]
     env = build_env()
-    if getattr(args, "cubins", False):
-        env["CUDA_OXIDE_CUBIN_ARCHS"] = CUBIN_ARCHS
-        step(f"cargo oxide build (release; embedded PTX + cubins {CUBIN_ARCHS})")
-    else:
-        step("cargo oxide build (release; embedded PTX)")
+    step("cargo oxide build (release with embedded PTX)")
     print()
     code, _, elapsed = run(cmd, env=env)
     if code != 0 or not RELEASE_BIN.is_file():
         err("Build failed")
         return code or 1
     stage_ngx_dlls(RELEASE_BIN.parent)
+    archs = aot.targets(args, CUBIN_ARCHS, env)
+    args.images = aot.stage(RELEASE_BIN, archs, env)
     if not (no_gpu or getattr(args, "skip_warmup", False)):
-        # Prime the CUDA JIT cache and open the WGPU device for this exact executable, on
-        # the same GPU the workspace uses. Fail here if a module or pipeline cannot initialize.
         step("Preparing CUDA kernels and WGPU pipelines for the next application launch ...")
-        code, _, warmup_ms = run([str(RELEASE_BIN), "--warmup"])
+        strict = archs and not (args.cubin_arch or args.cubins)
+        warm_env = dict(env, WARPBRO_REQUIRE_CUBIN="1") if strict else env
+        code, _, warmup_ms = run([str(RELEASE_BIN), "--warmup"], env=warm_env)
         if code != 0:
             err("GPU warmup failed; see the module/pipeline error above")
             return code
@@ -539,7 +538,11 @@ def run_install(args: argparse.Namespace) -> int:
             return code
     else:
         step(f"Using existing binary: {RELEASE_BIN} (-f to rebuild)")
+        env = build_env()
+        args.images = aot.stage(RELEASE_BIN, aot.targets(args, CUBIN_ARCHS, env), env)
     dest = INSTALL_DIR / BIN_NAME
+    INSTALL_DIR.mkdir(parents=True, exist_ok=True)
+    aot.publish(dest, args.images)
     copy_replacing_locked(RELEASE_BIN, dest)
     stage_ngx_dlls(INSTALL_DIR)
     ok(f"Installed {dest}")
@@ -614,6 +617,11 @@ def package() -> Path:
     archive.unlink(missing_ok=True)
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.write(RELEASE_BIN, f"{stem}/{BIN_NAME}")
+        native = RELEASE_BIN.with_suffix(".cuda")
+        if (native / ".warpbro-aot").is_file():
+            for path in sorted(native.rglob("*")):
+                if path.is_file() and (path.suffix in (".cubin", ".sha256") or path.name == ".warpbro-aot"):
+                    z.write(path, f"{stem}/{path.relative_to(RELEASE_BIN.parent).as_posix()}")
         for doc in ("README.md", "CHANGELOG.md"):
             z.write(ROOT_DIR / doc, f"{stem}/{doc}")
     return archive
@@ -1123,7 +1131,9 @@ COMMANDS
 OPTIONS
   --arch sm_86     target architecture for b / r / ci (default: default-arch in .cargo/cuda-oxide.toml)
   --no-gpu         b: build without a GPU (no device check, no GPU warmup)
-  --cubins         b / ci: also embed cubins for sm_75/86/89/120 (release archives; +1-2 min)
+  --cubins         Build native images for sm_75/86/89/120 (default is local GPU only)
+  --cubin-arch SM   Build for one or more explicit targets, e.g. sm_86,sm_89
+  --ptx-only       Ship embedded PTX only, without native CUDA images
   --fix            doctor: install what can be installed without sudo
   -f, --force      install: rebuild first
 
@@ -1168,8 +1178,10 @@ def main() -> int:
     parser.add_argument("--skip-warmup", action="store_true",
                         help="Build without warming CUDA and WGPU (for packaging/cross-builds)")
     parser.add_argument("--no-gpu", action="store_true", help="build without a GPU (no device check, no warmup)")
-    parser.add_argument("--cubins", action="store_true",
-                        help=f"b / ci: also embed cubins for {CUBIN_ARCHS} (release archives)")
+    native = parser.add_mutually_exclusive_group()
+    native.add_argument("--cubins", action="store_true", help=f"build native images for {CUBIN_ARCHS}")
+    native.add_argument("--cubin-arch", help="comma-separated native targets, such as sm_86")
+    native.add_argument("--ptx-only", action="store_true", help="skip native CUDA images")
     parser.add_argument("--build", action="store_true", help="k: rebuild the PTX first")
     parser.add_argument("--assemble", action="store_true", help="k: explicitly assemble standalone PTX instead of importing production receipts")
     parser.add_argument("--lines", action="store_true", help="k: rebuild with line tables and map local accesses (requires --assemble)")
@@ -1210,6 +1222,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (RuntimeError, json.JSONDecodeError) as error:
+    except (RuntimeError, ValueError, subprocess.CalledProcessError) as error:
         err(str(error))
         sys.exit(1)
